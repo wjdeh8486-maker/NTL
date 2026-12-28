@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><link rel="stylesheet" href="report.css"><title>고충·윤리 신고 | NTL</title></head><body>
+<header><div><a href="index.html"><b>NTL</b></a><span>고충·윤리 신고</span></div></header>
+<main><h1>고충·윤리 신고</h1><p class="lead">임직원과 협력사 누구나 이용할 수 있습니다. 이름을 밝히지 않아도 됩니다.</p>
+<div class="tabs"><button id="t1" aria-pressed="true">신고하기</button><button id="t2" aria-pressed="false">처리 결과 보기</button></div>
+
+<section id="p1"><p class="card bad" id="off" hidden></p>
+<form id="f" class="card">
+  <div class="note"><ul><li>내용은 암호화되어 저장되고, <b>지정된 담당자 2명만</b> 열 수 있습니다.</li><li>주민번호, 계좌번호는 적지 마세요.</li><li>지금 위험한 상황이면 먼저 112 또는 119에 신고하세요.</li></ul></div>
+  <div class="two"><label>구분<select id="kind" required></select></label><label>신고자<select id="who"><option>임직원</option><option>협력사</option><option>고객사</option><option>기타</option></select></label></div>
+  <div class="two"><label>발생일 (선택)<input id="day" type="date"></label><label>발생 장소·관련 부서 (선택)<input id="where" maxlength="100"></label></div>
+  <label>내용<textarea id="text" required maxlength="5000" placeholder="언제, 어디서, 누가, 무엇을 했는지 아는 만큼 적어 주세요."></textarea><span class="hint">최대 5,000자. 사진이나 녹음은 지우지 말고 보관해 주세요. 담당자가 필요하면 요청합니다.</span></label>
+  <label>원하는 조치 (선택)<input id="want" maxlength="300"></label>
+  <label class="chk"><input id="named" type="checkbox"><span>이름과 연락처를 남기겠습니다 <span class="hint">(선택)</span></span></label>
+  <div id="me" class="stack" hidden><div class="two"><label>이름<input id="name" maxlength="50" autocomplete="name"></label><label>연락처<input id="contact" maxlength="100"></label></div>
+  <label class="chk"><input id="agree" type="checkbox"><span>개인정보 수집에 동의합니다. <span class="hint">목적: 신고 확인과 결과 안내 / 항목: 이름, 연락처 / 보관: 처리 완료 후 1년. 동의하지 않아도 익명으로 신고할 수 있습니다.</span></span></label></div>
+  <label class="trap" aria-hidden="true">비워 두세요<input id="hp" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" id="send">신고 접수</button><p class="msg" id="m1" role="status"></p>
+</form>
+<div id="done" class="card stack" hidden><h2>접수되었습니다</h2><p>아래 접수번호와 확인코드로 처리 결과를 보고 담당자와 글을 주고받을 수 있습니다.</p>
+  <div class="keep"><span>접수번호</span><b id="dNo"></b><span>확인코드</span><b id="dCode"></b></div>
+  <p class="bad"><b>확인코드는 지금만 보입니다.</b> 잃어버리면 다시 찾을 수 없으니 꼭 적어 두세요.</p>
+  <button class="btn" id="copy">번호와 코드 복사</button><p class="msg" id="m2" role="status"></p></div></section>
+
+<section id="p2" hidden><form id="g" class="card"><div class="two"><label>접수번호<input id="gNo" required placeholder="G26-0001"></label><label>확인코드<input id="gCode" required autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX"></label></div><button class="btn" id="look">결과 보기</button><p class="msg" id="m3" role="status"></p></form>
+<div id="res" class="card" hidden><h2 id="rT"></h2><p id="rS" style="margin-top:8px"></p><div class="talk" id="rL"></div>
+  <form id="h"><label>담당자에게 추가로 전할 내용<textarea id="more" required maxlength="2000" style="min-height:110px"></textarea></label><button class="btn" id="add">보내기</button><p class="msg" id="m4" role="status"></p></form></div></section>
+</main>
+<script src="report-config.js"></script><script src="report-common.js"></script>
+<script>
+let officers = null, cur = null;
+$('kind').innerHTML = '<option value="">선택하세요</option>' + KINDS.map(k => `<option>${k}</option>`).join('');
+const tab = b => { $('p1').hidden = b; $('p2').hidden = !b; $('t1').setAttribute('aria-pressed', !b); $('t2').setAttribute('aria-pressed', b); };
+$('t1').onclick = () => tab(false); $('t2').onclick = () => tab(true);
+$('named').onchange = e => { $('me').hidden = !e.target.checked; for (const i of ['name', 'contact', 'agree']) $(i).required = e.target.checked; };
+(async () => { try { const r = await api('config'); if (!r.ready) throw new Error('담당자 등록이 끝나지 않아 아직 접수할 수 없습니다.'); officers = r.officers; } catch (e) { $('off').textContent = e.message; $('off').hidden = false; $('send').disabled = true; } })();
+$('f').onsubmit = e => { e.preventDefault(); busy($('send'), $('m1'), async () => {
+  if ($('hp').value) throw new Error('접수하지 못했습니다.');
+  const v = i => $(i).value.trim(), code = newCode(), named = $('named').checked;
+  if (v('text').length < 5) throw new Error('내용을 조금 더 자세히 적어 주세요.');
+  const data = await sealFor(officers, { kind: v('kind'), who: v('who'), day: v('day'), where: v('where'), text: v('text'), want: v('want'), name: named ? v('name') : '', contact: named ? v('contact') : '', code });
+  const r = await api('submit', { token: await codeToken(code), data });
+  $('dNo').textContent = r.no; $('dCode').textContent = code; $('f').reset(); $('me').hidden = true; $('f').hidden = true; $('done').hidden = false; scrollTo(0, 0);
+}); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(`NTL 고충·윤리 신고\n접수번호: ${$('dNo').textContent}\n확인코드: ${$('dCode').textContent}`); $('m2').textContent = '복사했습니다. 안전한 곳에 붙여 넣어 두세요.'; } catch (e) { $('m2').textContent = '복사가 안 됩니다. 화면을 보고 적어 주세요.'; } };
+async function load() {
+  const r = await api('track', { no: cur.no, token: cur.token }); let h = '';
+  for (const m of r.msgs) h += `<div class="${m.from === 'officer' ? 'off' : ''}"><small>${m.from === 'officer' ? '담당자' : '신고자'} ${when(m.at)}</small>${esc((await aesDec(cur.key, m.data)).text)}</div>`;
+  $('rT').textContent = cur.no; $('rS').innerHTML = `<span class="pill s${STATES.indexOf(r.status)}">${esc(r.status)}</span> ${ymd(r.at)} 접수`; $('rL').innerHTML = h || '<p class="hint">아직 담당자 답변이 없습니다.</p>'; $('res').hidden = false;
+}
+$('g').onsubmit = e => { e.preventDefault(); $('res').hidden = true; busy($('look'), $('m3'), async () => { const c = $('gCode').value; cur = { no: $('gNo').value.trim().toUpperCase(), token: await codeToken(c), key: await codeKey(c) }; await load(); }); };
+$('h').onsubmit = e => { e.preventDefault(); busy($('add'), $('m4'), async () => { await api('say', { no: cur.no, token: cur.token, data: await aesEnc(cur.key, { text: $('more').value.trim() }) }); $('more').value = ''; await load(); $('m4').textContent = '전달했습니다.'; }); };
+</script></body></html>

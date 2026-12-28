@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><link rel="stylesheet" href="report.css"><meta name="robots" content="noindex,nofollow"><title>고충 처리 담당자</title></head><body>
+<header><div><b>NTL</b><span id="top">고충 처리 담당자</span></div></header>
+<main id="main"><h1 class="np" id="ttl">담당자 로그인</h1><p class="lead np" id="sub"></p>
+<form id="login" class="card" hidden><label>담당자<select id="who"></select></label><label>비밀번호<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn" id="in">로그인</button><p class="msg" id="m1" role="status"></p></form>
+<form id="reg" class="card" hidden><h2>담당자 등록 <span class="hint" id="slot"></span></h2><div class="note">비밀번호는 접수 내용을 여는 열쇠입니다. <b>서버에도 저장되지 않아 잊으면 아무도 복구할 수 없습니다.</b> 반드시 담당자 본인이 직접 정해 입력하세요.</div>
+  <div class="two"><label>이름<input id="rName" required maxlength="30"></label><label>알림 받을 메일<input id="rMail" type="email" required></label></div><div class="two"><label>비밀번호 (12자 이상)<input id="rPw" type="password" minlength="12" required autocomplete="new-password"></label><label>비밀번호 확인<input id="rPw2" type="password" required autocomplete="new-password"></label></div><label>설치 코드<input id="rCode" required autocomplete="off"></label><button class="btn" id="mk">담당자로 등록</button><p class="msg" id="m2" role="status"></p></form>
+
+<section id="list" hidden><div class="bar np"><div><button class="btn" id="re">새로 고침</button><button class="btn line" id="pr">처리 대장 인쇄</button></div><div><button class="btn line" id="cp">비밀번호 변경</button><button class="btn line" id="out">로그아웃</button></div></div><p class="msg np" id="m3" role="status"></p>
+  <form id="chg" class="card np" hidden><h2>비밀번호 변경</h2><div class="two"><label>새 비밀번호 (12자 이상)<input id="n1" type="password" minlength="12" required autocomplete="new-password"></label><label>새 비밀번호 확인<input id="n2" type="password" required autocomplete="new-password"></label></div><button class="btn" id="nb">변경</button><p class="msg" id="m5" role="status"></p></form>
+  <div class="card"><h2 style="margin-bottom:14px">고충 접수·처리 대장</h2><div class="scroll"><table><thead><tr><th>접수번호</th><th>접수일</th><th>구분</th><th>신고자</th><th>상태</th><th>처리 기한</th><th>완료일</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<section id="one" hidden><div class="bar"><button class="btn line" id="back">목록으로</button></div><div class="card"><h2 id="oT"></h2><dl class="info" id="oI"></dl><h3>내용</h3><p class="view" id="oX"></p></div>
+  <div class="card"><h3>신고자와 주고받은 글</h3><div class="talk" id="oL"></div><form id="ans"><label>신고자에게 답변 (선택)<textarea id="aT" maxlength="3000" style="min-height:110px"></textarea></label><label>담당자 메모 (신고자에게 보이지 않음)<textarea id="aM" maxlength="3000" style="min-height:90px"></textarea></label><label>상태<select id="aS"></select></label><button class="btn" id="sv">저장</button><p class="msg" id="m4" role="status"></p></form></div></section>
+</main>
+<script src="report-config.js"></script><script src="report-common.js"></script>
+<script>
+let me = null, officers = [], rows = [], now = null, idle;
+const show = v => { for (const i of ['login', 'reg', 'list', 'one']) $(i).hidden = i !== v; const w = v === 'list' || v === 'one'; $('main').className = w ? 'wide' : ''; $('ttl').hidden = $('sub').hidden = w; };
+const A = () => ({ id: me.id, auth: me.auth });
+async function start() {
+  try { const r = await api('config'); officers = r.officers; $('who').innerHTML = officers.map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('');
+    if (r.ready) { $('sub').textContent = '지정된 담당자만 들어올 수 있습니다.'; show('login'); } else { $('ttl').textContent = '처음 설정'; $('sub').textContent = '담당자 2명이 모두 등록해야 접수가 시작됩니다.'; $('slot').textContent = `${officers.length + 1}번째 / 2명`; show('reg'); }
+  } catch (e) { $('sub').textContent = e.message; }
+}
+$('reg').onsubmit = e => { e.preventDefault(); busy($('mk'), $('m2'), async () => {
+  if ($('rPw').value !== $('rPw2').value) throw new Error('비밀번호 두 개가 서로 다릅니다.');
+  const kp = await S.generateKey({ ...RSA, modulusLength: 3072, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']), salt = hex(rnd(16)), k = await passKeys($('rPw').value, salt);
+  await api('register', { code: $('rCode').value.trim(), name: $('rName').value.trim(), mail: $('rMail').value.trim(), salt, auth: k.auth, pub: b64(await S.exportKey('spki', kp.publicKey)), locked: await lockKey(k.wrap, await S.exportKey('pkcs8', kp.privateKey)) });
+  $('reg').reset(); await start(); $(officers.length < 2 ? 'm2' : 'm1').textContent = officers.length < 2 ? '등록했습니다. 이제 두 번째 담당자가 직접 등록해 주세요.' : '두 명 모두 등록했습니다. 접수를 받을 수 있습니다.';
+}); };
+$('login').onsubmit = e => { e.preventDefault(); busy($('in'), $('m1'), async () => {
+  const o = officers.find(x => x.id === $('who').value), k = await passKeys($('pw').value, o.salt), r = await api('login', { id: o.id, auth: k.auth }), pk = await unlockKey(k.wrap, r.locked);
+  me = { id: o.id, name: o.name, auth: k.auth, pk, priv: await S.importKey('pkcs8', pk, RSA, false, ['decrypt']) }; $('pw').value = ''; $('top').textContent = o.name + ' 담당자'; await load(); show('list'); alive();
+}); };
+async function load() {
+  const r = await api('list', A()); rows = [];
+  for (const x of r.rows) { let d; try { d = await openWith(me.priv, me.id, x.data); } catch (e) { d = { kind: '열 수 없음', who: '', text: '이 담당자의 열쇠로 열 수 없는 접수입니다.' }; } rows.push({ ...x, d }); }
+  rows.sort((a, b) => b.at.localeCompare(a.at));
+  $('tb').innerHTML = rows.map(x => { const due = new Date(x.at).getTime() + 10 * 864e5, left = Math.round((Date.parse(ymd(due)) - Date.parse(ymd(Date.now()))) / 864e5);
+    return `<tr data-n="${x.no}"><td><b>${x.no}</b></td><td>${ymd(x.at)}</td><td>${esc(x.d.kind)}</td><td>${esc(x.d.who)}${x.d.name ? '' : ' (익명)'}</td><td><span class="pill s${STATES.indexOf(x.status)}">${x.status}</span></td><td class="${x.status !== '완료' && left < 3 ? 'bad' : ''}">${x.status === '완료' ? '-' : ymd(due) + (left < 0 ? ` (${-left}일 지남)` : ` (${left}일 남음)`)}</td><td>${x.done ? ymd(x.done) : ''}</td></tr>`; }).join('') || '<tr><td colspan="7">접수된 내용이 없습니다.</td></tr>';
+}
+$('tb').onclick = e => { const t = e.target.closest('tr[data-n]'); if (t) open1(t.dataset.n); };
+async function open1(no) {
+  const x = now = rows.find(r => r.no === no), d = x.d; $('oT').textContent = `${no} ${d.kind}`;
+  $('oI').innerHTML = [['접수일', when(x.at)], ['신고자', d.who], ['이름', d.name || '익명'], ['연락처', d.contact || '-'], ['발생일', d.day || '-'], ['장소·부서', d.where || '-'], ['원하는 조치', d.want || '-']].map(a => `<dt>${a[0]}</dt><dd>${esc(a[1])}</dd>`).join(''); $('oX').textContent = d.text;
+  let h = ''; if (d.code) { const key = await codeKey(d.code); for (const m of x.msgs) { let t; try { t = (await aesDec(key, m.data)).text; } catch (e) { t = '(열 수 없는 글)'; } h += `<div class="${m.from === 'officer' ? 'off' : ''}"><small>${m.from === 'officer' ? esc(m.by || '담당자') : '신고자'} ${when(m.at)}</small>${esc(t)}</div>`; } }
+  $('oL').innerHTML = h || '<p class="hint">주고받은 글이 없습니다.</p>'; $('aT').value = ''; $('aT').disabled = !d.code; $('aM').value = x.memo ? (await openWith(me.priv, me.id, x.memo).catch(() => ({ text: '' }))).text : '';
+  $('aS').innerHTML = STATES.map(s => `<option${s === x.status ? ' selected' : ''}>${s}</option>`).join(''); $('m4').textContent = ''; show('one'); scrollTo(0, 0);
+}
+$('ans').onsubmit = e => { e.preventDefault(); busy($('sv'), $('m4'), async () => {
+  const t = $('aT').value.trim(), st = $('aS').value; if (st === '완료' && !t && !now.msgs.some(m => m.from === 'officer')) throw new Error('완료하려면 신고자에게 처리 결과를 답변으로 남겨 주세요.');
+  const body = { no: now.no, status: st, memo: await sealFor(officers, { text: $('aM').value.trim() }) }; if (t) body.data = await aesEnc(await codeKey(now.d.code), { text: t });
+  await api('update', { ...A(), ...body }); const n = now.no; await load(); await open1(n); $('m4').textContent = '저장했습니다.';
+}); };
+$('back').onclick = () => show('list'); $('pr').onclick = () => print(); $('re').onclick = () => busy($('re'), $('m3'), load); $('cp').onclick = () => $('chg').hidden = !$('chg').hidden;
+$('chg').onsubmit = e => { e.preventDefault(); busy($('nb'), $('m5'), async () => { if ($('n1').value !== $('n2').value) throw new Error('비밀번호 두 개가 서로 다릅니다.'); const salt = hex(rnd(16)), k = await passKeys($('n1').value, salt); await api('rekey', { ...A(), salt, newAuth: k.auth, locked: await lockKey(k.wrap, me.pk) }); me.auth = k.auth; $('chg').reset(); $('m5').textContent = '변경했습니다.'; }); };
+$('out').onclick = () => location.reload();
+/* 20분 동안 쓰지 않으면 자동 로그아웃 */
+const alive = () => { clearTimeout(idle); if (me) idle = setTimeout(() => location.reload(), 20 * 60e3); }; for (const x of ['click', 'keydown', 'scroll']) addEventListener(x, alive, { passive: true });
+start();
+</script></body></html>

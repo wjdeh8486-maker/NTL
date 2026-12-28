@@ -28,11 +28,11 @@ figure{ margin:0; }
 a{ color:inherit; }
 button,input,textarea{ font:inherit; color:inherit; }
 :focus-visible{ outline:3px solid #ffb800; outline-offset:3px; }
-.in{ max-width:1280px; margin:auto; padding-inline:max(24px,4vw); }
-section{ padding-block:clamp(60px,8vw,112px); }
+.in{ max-width:2120px; margin:auto; padding-inline:max(24px,4vw); }
+section{ padding-block:clamp(48px,4.6vw,84px); }
 /* 제목은 왼쪽, 내용은 오른쪽 */
 .row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.6fr); gap:clamp(28px,5vw,80px); align-items:start; }
-.row+.row,.block{ margin-top:clamp(48px,6vw,88px); }
+.row+.row,.block{ margin-top:clamp(36px,3.4vw,60px); }
 h2{ font-size:clamp(28px,3.1vw,40px); line-height:1.3; letter-spacing:-.02em; font-weight:700; text-wrap:balance; }
 h3{ font-size:22px; line-height:1.4; font-weight:700; }
 .lead{ color:var(--sub); margin-top:16px; max-width:38em; }
@@ -114,7 +114,7 @@ nav{ display:flex; align-items:center; gap:28px; height:72px; }
 
 /* 서비스 */
 .svc{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(24px,4vw,56px); margin-top:48px; }
-.svc h3{ font-size:26px; margin:22px 0 8px; } .svc p{ color:var(--sub); }
+.svc .ph{ aspect-ratio:2/1; } .svc h3{ font-size:26px; margin:22px 0 8px; } .svc p{ color:var(--sub); }
 
 /* 제작 공정 */
 .flow{ list-style:none; padding:0; margin-top:36px; display:grid; grid-template-columns:repeat(6,1fr); }
@@ -134,11 +134,11 @@ tfoot td{ font-weight:700; border:0; border-top:2px solid var(--ink); }
 #size rect{ fill:none; stroke:#8fa0b0; stroke-width:1.5; } #size rect.on{ fill:rgba(21,70,196,.16); stroke:var(--blue); stroke-width:3; }
 #sizeTxt{ margin-top:12px; font-weight:500; } .note{ color:var(--sub); font-size:15px; }
 .mc-ph{ margin-top:24px; aspect-ratio:auto; padding:14px; } .gear .ph{ background:#fff; } .gear .ph img{ object-fit:contain; padding:10px; }
-.gear{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:20px; }
+.gear{ display:grid; grid-template-columns:2.05fr repeat(4,1fr); gap:20px; margin-top:clamp(28px,3vw,48px); } .gear .ph{ aspect-ratio:auto; height:clamp(180px,14vw,300px); }
 .gear h3{ margin-top:14px; font-size:19px; } .gear p{ color:var(--sub); font-size:16px; }
 
 /* 인증 */
-.cert{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:900px; margin-top:48px; }
+.cert{ display:grid; grid-template-columns:repeat(3,minmax(0,300px)); justify-content:space-between; gap:24px; }
 .cert .ph{ aspect-ratio:210/297; } .cert h3{ margin-top:16px; } .cert p{ color:var(--sub); font-size:16px; }
 
 /* 조직 */
@@ -165,7 +165,7 @@ h2.mid{ font-size:clamp(22px,2vw,26px); }
 .norm{ border-top:2px solid var(--ink); } .norm details{ border-bottom:1px solid var(--alu-d); } .norm summary{ list-style:none; cursor:pointer; padding:16px 0; font-weight:700; font-size:19px; display:flex; justify-content:space-between; }
 .norm summary::-webkit-details-marker{ display:none; } .norm summary::after{ content:"+"; font-size:26px; line-height:1; font-weight:400; color:var(--blue); } .norm details[open] summary::after{ content:"\2212"; }
 .norm .dash{ padding-bottom:18px; } .dash li{ padding:5px 0 5px 18px; position:relative; } .dash li::before{ content:""; position:absolute; left:0; top:19px; width:8px; height:2px; background:var(--blue); }
-.report{ margin-top:24px; padding:20px 22px; background:var(--alu); } .report strong{ display:block; }
+.report{ padding:20px 22px; background:var(--alu); } .report strong{ display:block; }
 
 /* 문의 */
 .contact{ background:var(--ink); color:#fff; }
@@ -180,12 +180,13 @@ footer{ background:var(--ink); border-top:1px solid #465058; color:#cdd5dc; font
 dialog{ border:0; padding:0; margin:auto; max-width:94vw; max-height:94vh; background:#fff; } dialog::backdrop{ background:rgba(10,18,28,.85); }
 dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog button{ width:100%; height:56px; border:0; background:#fff; font-weight:700; cursor:pointer; }
 
-@media(max-width:1080px){
+@media(min-width:1700px){ .mct th,.mct td{ padding-block:14px; } .trio .ph{ aspect-ratio:2/1; } .clips video{ aspect-ratio:2/1; } body{ font-size:19px; } #menu a{ font-size:18px; } #menu{ gap:30px; } nav{ height:80px; } h3{ font-size:24px; } table,.charter li,.svc p,.flow p,.gear p,.prod p,.cert p,.know p,.parts span{ font-size:18px; } th{ font-size:17px; } .spec dt,.note{ font-size:17px; } .spec dd{ font-size:34px; } .flow h3,.gear h3,.arm li b{ font-size:22px; } .norm summary,.charter li{ font-size:20px; } .parts b{ font-size:24px; } h2{ font-size:46px; } h2.mid{ font-size:30px; } .hero h1{ font-size:84px; } .hero p{ font-size:22px; } .arm li div{ min-height:140px; } }
+@media(max-width:1160px){
   .know{ grid-template-columns:1fr 1fr; }
   #burger{ display:block; }
   #menu{ display:none; position:absolute; inset:72px 0 auto; background:var(--night); flex-direction:column; gap:0; padding:8px 24px 24px; border-bottom:1px solid #26303b; max-height:calc(100svh - 72px); overflow:auto; }
   #menu.open{ display:flex; } #menu a{ display:block; padding:14px 0; font-size:18px; } #menu .ask{ text-align:center; margin-top:12px; }
-  .mct,.row,.cut{ grid-template-columns:1fr; } .flow{ grid-template-columns:repeat(3,1fr); row-gap:36px; } .gear{ grid-template-columns:repeat(2,1fr); }
+  .mct,.row,.cut{ grid-template-columns:1fr; } .flow{ grid-template-columns:repeat(3,1fr); row-gap:36px; } .gear{ grid-template-columns:repeat(2,1fr); } .gear>div:first-child{ grid-column:1/-1; }
   .prod{ grid-template-columns:1fr; gap:18px; }
 }
 @media(max-width:700px){
@@ -210,7 +211,7 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   <a class="logo" href="#top">NTL<small>New Technology Leader</small></a>
   <button id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <ul id="menu">
-    <li><a href="#about">회사소개</a></li><li><a href="#products">제품</a></li><li><a href="#services">가공 기술</a></li><li><a href="#equipment">장비</a></li><li><a href="#inspection">검사</a></li><li><a href="#certifications">인증</a></li><li><a href="#policy">경영방침</a></li><li><a href="#ethics">윤리경영</a></li><li><a class="ask" href="#contact">문의하기</a></li>
+    <li><a href="#about">회사소개</a></li><li><a href="#policy">경영방침</a></li><li><a href="#ethics">윤리경영</a></li><li><a href="#products">제품</a></li><li><a href="#services">가공 기술</a></li><li><a href="#equipment">장비</a></li><li><a href="#inspection">검사</a></li><li><a href="#organization">조직</a></li><li><a href="#certifications">인증</a></li><li><a class="ask" href="#contact">문의하기</a></li>
   </ul>
 </nav></header>
 
@@ -247,6 +248,22 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   <div class="sites block"><div class="ph"><img src="NTL1.jpg" alt="NTL 회사 전경"></div><div class="ph"><img src="NTL0.jpg" alt="가공 중인 부품" loading="lazy"></div></div>
 </div></section>
 
+<section id="policy" class="alu"><div class="in"><h2>경영방침</h2>
+  <div class="values" id="philosophy" style="margin-top:36px"><div><h3>품질혁신</h3><p>고객의 요구를 넘어서는 품질을 꾸준히 제공합니다.</p></div><div><h3>지속적 성장</h3><p>기술 개발과 인재 양성에 투자합니다.</p></div><div><h3>원가혁신</h3><p>생산 효율을 높여 고객에게 더 나은 가치를 돌려드립니다.</p></div></div>
+  <div class="row block"><h2 class="mid">품질방침</h2><ul class="charter"><li>품질경영시스템을 정착시키고 표준을 준수한다.</li><li>합리적인 목표를 세우고, 목표와 현실의 차이를 객관적으로 분석해 지속적으로 개선한다.</li><li>고객의 요구를 정확히 파악하고, 고객의 의견을 살펴 개선한다.</li><li>품질, 가격, 납기에서 고객감동을 실현한다.</li><li>교육훈련으로 전문가를 양성한다.</li><li>방침과 절차에 따라 업무를 수행한다.</li></ul></div>
+</div></section>
+
+<section id="ethics"><div class="in">
+  <div class="row"><div><h2>윤리경영</h2><p class="lead">깨끗하고 정직한 조직문화를 바탕으로 윤리헌장을 정하고, 업무와 의사결정의 기준으로 삼습니다.</p></div>
+  <div><h3>윤리헌장</h3><ul class="charter" style="margin-top:12px"><li>투명경영과 정도경영을 바탕으로, 정정당당한 경쟁과 우호적인 협력으로 공정한 거래문화를 만든다.</li><li>열린 사고로 기본과 원칙에 충실하며, 명예와 품위를 지킨다.</li><li>고객을 최우선으로 생각하는 사명감으로 고객 감동의 경영방침을 실천한다.</li><li>정직과 신뢰로 노사화합을 이루고, 나눔과 배려로 하나가 되는 신문화 창조에 앞장선다.</li></ul></div></div>
+  <div class="row"><h2 class="mid">윤리규범과 행동방침</h2><div class="norm"><details><summary>임직원 기본윤리</summary><ul class="dash"><li>맡은 직무를 성실하게 수행하고, 단체생활에 필요한 질서와 규율을 지킨다.</li><li>회사의 명예를 훼손하는 언행을 하지 않는다.</li><li>직무상 기밀은 재직 중은 물론 퇴직 후에도 외부에 누설하지 않는다.</li><li>회사의 허가 없이 다른 직무를 겸하거나 영리사업에 종사하지 않는다.</li><li>거래관계에 있는 자로부터 부당한 사례나 증여를 받지 않는다.</li></ul></details><details><summary>상호 존중</summary><ul class="dash"><li>서로의 알 권리를 존중하고 신뢰관계를 쌓는다.</li><li>이해관계자에게 경영성과와 기업정보를 관계 법령에 따라 적법하게 공개한다.</li><li>적법한 회계기준에 따라 경영활동과 재무상태를 기록하고 관리한다.</li><li>건전한 기업활동을 해치는 부조리를 과감히 없앤다.</li></ul></details><details><summary>고객만족</summary><ul class="dash"><li>고객만족을 최우선으로, 고객의 입장에서 생각하고 행동한다.</li><li>고객의 의견을 존중하고 만족과 감동을 주는 서비스를 제공한다.</li></ul></details><details><summary>공정한 거래</summary><ul class="dash"><li>정정당당한 방법으로 거래하고 선의의 경쟁 원칙을 지킨다.</li><li>서로 대등한 지위에서 정당하고 공정하게 거래한다.</li><li>경쟁사의 정보와 영업비밀을 부당하게 취득하거나 경쟁사를 비방하지 않는다.</li><li>다른 회사의 사업활동과 관습을 존중하고, 관계 법령에 따라 거래한다.</li><li>거래를 희망하는 모든 업체에 평등한 기회를 주고 공정하게 평가하며, 우월적 지위를 이용해 부당한 요구를 하지 않는다.</li><li>신뢰를 바탕으로 함께 발전하는 투명한 거래질서를 만든다.</li><li>혈연·지연·학연 등 특수한 관계를 이유로 부당한 이익을 주고받지 않는다.</li><li>협력사의 성장을 적극 지원하고 공동 발전을 추구한다.</li></ul></details><details><summary>사회적 책임과 의무</summary><ul class="dash"><li>질 높은 제품을 개발하고 생산해 삶의 질 개선에 이바지한다.</li><li>사회공헌활동에 적극 참여해 신뢰받는 기업의 책임을 다한다.</li><li>성실하게 납세하고, 지속적인 고용을 만들어 국가 경제에 기여한다.</li><li>국가와 지역사회의 법규를 지키며 조화와 협력으로 함께 발전한다.</li><li>환경 관련 법규를 준수하고 환경보존과 오염방지 활동을 펼친다.</li></ul></details><details><summary>임직원 행동방침</summary><ul class="dash"><li>회사의 재원을 사적인 용도로 쓰지 않는다.</li><li>기본적 인권을 존중하고, 행복하고 안정된 삶을 지원한다.</li><li>서로의 인격을 존중하며, 성희롱과 성별·연령·학연·지연·혈연·종교에 따른 차별을 하지 않는다.</li><li>경조금은 사회통념에 맞는 수준에서만 주고받는다.</li><li>고객의 이익과 만족을 위해 최선을 다한다.</li><li>거래처와 협력업체가 제공하는 식사와 향응은 정중하게 거절한다.</li></ul></details></div></div>
+  <div class="row"><h2 class="mid">신고와 조치</h2><div>
+  <p class="report">관리자급 감시실에서 공정거래와 윤리지침 위반 신고를 받습니다. 위반한 임직원은 감사팀의 결정에 따라 인사위원회에 회부합니다.</p>
+  <div class="desk" id="desk" hidden><h3>고충·윤리 신고 접수</h3><p>임직원과 협력사 누구나 이용할 수 있습니다. 직장 내 괴롭힘, 성희롱, 부당한 요구, 공정거래 위반 등을 알려주세요.</p>
+  <ul class="dash"><li>접수 내용은 지정된 담당자 2명만 확인합니다.</li><li>이름을 밝히지 않아도 되고, 접수번호로 처리 결과를 볼 수 있습니다.</li><li>신고를 이유로 불이익을 주지 않습니다.</li></ul>
+  <a class="go" href="report.html">고충·윤리 신고하기</a></div></div></div>
+</div></section>
+
 <section id="products" class="alu"><div class="in"><h2>주요 제품</h2><p class="lead">알루미늄, 스테인리스, 특수 소재를 가공합니다. 사진을 누르면 크게 볼 수 있습니다.</p>
   <article class="prod"><div><h3>Chamber</h3><p>알루미늄 대형 정밀 가공 부품</p></div><div class="trio"><button class="ph"><img src="NTL24.jpg" alt="Chamber 1" loading="lazy"></button><button class="ph"><img src="NTL25.jpg" alt="Chamber 2" loading="lazy"></button><button class="ph"><img src="NTL26.jpg" alt="Chamber 3" loading="lazy"></button></div></article>
   <article class="prod"><div><h3>Shower head</h3><p>다양한 크기와 사양의 샤워헤드</p></div><div class="trio"><button class="ph"><img src="NTL11.jpg" alt="Shower head 1" loading="lazy"></button><button class="ph"><img src="NTL12.jpg" alt="Shower head 2" loading="lazy"></button><button class="ph"><img src="NTL13.jpg" alt="Shower head 3" loading="lazy"></button></div></article>
@@ -265,20 +282,16 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
 </div></section>
 
 <section id="equipment" class="alu"><div class="in"><h2>보유 장비</h2><p class="lead">소형 부품용 750 × 400mm부터 대형 챔버용 4,000 × 2,100mm까지, 크기에 맞는 설비로 가공합니다.</p>
-  <div class="mct"><div><svg id="size" viewBox="0 0 640 380" role="img" aria-label="머시닝센터별 가공 크기 비교"></svg><p id="sizeTxt" aria-live="polite"></p><p class="note">표에서 장비를 누르면 가공 크기를 같은 비율로 비교할 수 있습니다.</p><div class="ph fit mc-ph"><img src="NTL5.jpg" alt="대형 머시닝센터" loading="lazy"></div></div>
+  <div class="mct"><div><svg id="size" viewBox="0 0 640 380" role="img" aria-label="머시닝센터별 가공 크기 비교"></svg><p id="sizeTxt" aria-live="polite"></p><p class="note">표에서 장비를 누르면 가공 크기를 같은 비율로 비교할 수 있습니다.</p></div>
   <table><caption>머시닝센터</caption><thead><tr><th>구분</th><th>규격(mm)</th><th>1공장</th><th>2공장</th><th>용도</th></tr></thead><tbody id="mc"></tbody><tfoot><tr><td colspan="2">합계 26대</td><td>7</td><td>19</td><td></td></tr></tfoot></table></div>
-  <div class="gear"><div><div class="ph"><img src="NTL6.jpg" alt="선반과 밀링" loading="lazy"></div><h3>선반·밀링 9대</h3><p>선반 6대, 밀링 3대</p></div><div><div class="ph"><img src="NTL7.jpg" alt="3차원 측정기" loading="lazy"></div><h3>3차원 측정기 3대</h3><p>치수 정밀 측정</p></div><div><div class="ph"><img src="NTL8.jpg" alt="비접촉 측정기" loading="lazy"></div><h3>비접촉 측정기 2대</h3><p>초정밀 비접촉 측정</p></div><div><div class="ph"><img src="NTL9.jpg" alt="헬륨 누설 검사기" loading="lazy"></div><h3>He leak detector 2대</h3><p>헬륨 누설 검사</p></div></div>
+  <div class="gear"><div><div class="ph"><img src="NTL5.jpg" alt="대형 머시닝센터" loading="lazy"></div><h3>머시닝센터 26대</h3><p>대형, 5축, Dual Head 등</p></div><div><div class="ph"><img src="NTL6.jpg" alt="선반과 밀링" loading="lazy"></div><h3>선반·밀링 9대</h3><p>선반 6대, 밀링 3대</p></div><div><div class="ph"><img src="NTL7.jpg" alt="3차원 측정기" loading="lazy"></div><h3>3차원 측정기 3대</h3><p>치수 정밀 측정</p></div><div><div class="ph"><img src="NTL8.jpg" alt="비접촉 측정기" loading="lazy"></div><h3>비접촉 측정기 2대</h3><p>초정밀 비접촉 측정</p></div><div><div class="ph"><img src="NTL9.jpg" alt="헬륨 누설 검사기" loading="lazy"></div><h3>He leak detector 2대</h3><p>헬륨 누설 검사</p></div></div>
 </div></section>
 
 <section id="inspection"><div class="in row"><div><h2>검사</h2><p class="lead">제품 사양에 맞는 검사를 거친 뒤 출하합니다. 검사 이력은 자체 품질관리 시스템에서 S/N별로 관리합니다.</p></div>
   <table class="insp"><thead><tr><th>검사</th><th>확인 내용</th></tr></thead><tbody><tr><td>외관 검사</td><td>긁힘, 찍힘, 오염 등 표면 상태</td></tr><tr><td>치수 측정</td><td>3차원 측정기로 도면 치수와 위치 확인</td></tr><tr><td>비접촉 측정</td><td>샤워헤드 홀 등 접촉하기 어려운 부위 측정</td></tr><tr><td>볼트 체결 검사</td><td>TAP에 볼트를 체결해 나사 상태 확인</td></tr><tr><td>누설 검사 (Leak)</td><td>헬륨 누설 검사기로 밀폐 상태 확인</td></tr><tr><td>유량 검사 (Flow)</td><td>가스가 지나는 부품의 흐름 확인</td></tr><tr><td>가압 검사</td><td>압력을 가해 이상 여부 확인</td></tr></tbody></table>
 </div></section>
 
-<section id="certifications" class="alu"><div class="in"><h2>인증 현황</h2><p class="lead">품질, 환경, 안전보건 경영시스템 인증을 유지하고 있습니다. 인증 범위는 반도체·LCD 장비와 자동화 설비 부품의 제조와 서비스입니다.</p>
-  <div class="cert"><div><button class="ph fit"><img src="NTL20.jpg" alt="ISO 9001:2015 인증서" loading="lazy"></button><h3>ISO 9001:2015</h3><p>품질경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><div><button class="ph fit"><img src="NTL21.jpg" alt="ISO 14001 인증서" loading="lazy"></button><h3>ISO 14001:2015</h3><p>환경경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><div><button class="ph fit"><img src="NTL23.jpg" alt="ISO 45001 인증서" loading="lazy"></button><h3>ISO 45001:2018</h3><p>안전보건경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><!-- 위험성평가 인정서: 지금 사진은 유효기간이 2018.07~2021.07이라 뺐습니다. 새 인정서를 받으면 다시 넣으세요 --></div>
-</div></section>
-
-<section id="organization"><div class="in"><h2>조직 구조</h2><p class="lead">2개 본부가 가공부터 품질 관리까지 역할을 나누어 맡습니다.</p>
+<section id="organization" class="alu"><div class="in"><h2>조직 구조</h2><p class="lead">2개 본부가 가공부터 품질 관리까지 역할을 나누어 맡습니다.</p>
   <div class="tree">
     <div class="ceo"><span>대표이사</span><b>박용운</b></div>
     <div class="hq">
@@ -290,20 +303,8 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   <dl><div style="--n:25"><dt>제조</dt><dd>25명</dd></div><div style="--n:7"><dt>품질</dt><dd>7명</dd></div><div style="--n:5"><dt>영업</dt><dd>5명</dd></div><div style="--n:3"><dt>관리</dt><dd>3명</dd></div></dl></div>
 </div></section>
 
-<section id="policy" class="alu"><div class="in"><h2>경영방침</h2>
-  <div class="values" id="philosophy" style="margin-top:36px"><div><h3>품질혁신</h3><p>고객의 요구를 넘어서는 품질을 꾸준히 제공합니다.</p></div><div><h3>지속적 성장</h3><p>기술 개발과 인재 양성에 투자합니다.</p></div><div><h3>원가혁신</h3><p>생산 효율을 높여 고객에게 더 나은 가치를 돌려드립니다.</p></div></div>
-  <div class="row block"><h2 class="mid">품질방침</h2><ul class="charter"><li>품질경영시스템을 정착시키고 표준을 준수한다.</li><li>합리적인 목표를 세우고, 목표와 현실의 차이를 객관적으로 분석해 지속적으로 개선한다.</li><li>고객의 요구를 정확히 파악하고, 고객의 의견을 살펴 개선한다.</li><li>품질, 가격, 납기에서 고객감동을 실현한다.</li><li>교육훈련으로 전문가를 양성한다.</li><li>방침과 절차에 따라 업무를 수행한다.</li></ul></div>
-</div></section>
-
-<section id="ethics"><div class="in">
-  <div class="row"><div><h2>윤리경영</h2><p class="lead">깨끗하고 정직한 조직문화를 바탕으로 윤리헌장을 정하고, 업무와 의사결정의 기준으로 삼습니다.</p></div>
-  <div><h3>윤리헌장</h3><ul class="charter" style="margin-top:12px"><li>투명경영과 정도경영을 바탕으로, 정정당당한 경쟁과 우호적인 협력으로 공정한 거래문화를 만든다.</li><li>열린 사고로 기본과 원칙에 충실하며, 명예와 품위를 지킨다.</li><li>고객을 최우선으로 생각하는 사명감으로 고객 감동의 경영방침을 실천한다.</li><li>정직과 신뢰로 노사화합을 이루고, 나눔과 배려로 하나가 되는 신문화 창조에 앞장선다.</li></ul></div></div>
-  <div class="row"><h2 class="mid">윤리규범</h2><div class="norm"><details open><summary>임직원 기본윤리</summary><ul class="dash"><li>맡은 직무를 성실하게 수행하고, 단체생활에 필요한 질서와 규율을 지킨다.</li><li>회사의 명예를 훼손하는 언행을 하지 않는다.</li><li>직무상 기밀은 재직 중은 물론 퇴직 후에도 외부에 누설하지 않는다.</li><li>회사의 허가 없이 다른 직무를 겸하거나 영리사업에 종사하지 않는다.</li><li>거래관계에 있는 자로부터 부당한 사례나 증여를 받지 않는다.</li></ul></details><details><summary>상호 존중</summary><ul class="dash"><li>서로의 알 권리를 존중하고 신뢰관계를 쌓는다.</li><li>이해관계자에게 경영성과와 기업정보를 관계 법령에 따라 적법하게 공개한다.</li><li>적법한 회계기준에 따라 경영활동과 재무상태를 기록하고 관리한다.</li><li>건전한 기업활동을 해치는 부조리를 과감히 없앤다.</li></ul></details><details><summary>고객만족</summary><ul class="dash"><li>고객만족을 최우선으로, 고객의 입장에서 생각하고 행동한다.</li><li>고객의 의견을 존중하고 만족과 감동을 주는 서비스를 제공한다.</li></ul></details><details><summary>공정한 거래</summary><ul class="dash"><li>정정당당한 방법으로 거래하고 선의의 경쟁 원칙을 지킨다.</li><li>서로 대등한 지위에서 정당하고 공정하게 거래한다.</li><li>경쟁사의 정보와 영업비밀을 부당하게 취득하거나 경쟁사를 비방하지 않는다.</li><li>다른 회사의 사업활동과 관습을 존중하고, 관계 법령에 따라 거래한다.</li><li>거래를 희망하는 모든 업체에 평등한 기회를 주고 공정하게 평가하며, 우월적 지위를 이용해 부당한 요구를 하지 않는다.</li><li>신뢰를 바탕으로 함께 발전하는 투명한 거래질서를 만든다.</li><li>혈연·지연·학연 등 특수한 관계를 이유로 부당한 이익을 주고받지 않는다.</li><li>협력사의 성장을 적극 지원하고 공동 발전을 추구한다.</li></ul></details><details><summary>사회적 책임과 의무</summary><ul class="dash"><li>질 높은 제품을 개발하고 생산해 삶의 질 개선에 이바지한다.</li><li>사회공헌활동에 적극 참여해 신뢰받는 기업의 책임을 다한다.</li><li>성실하게 납세하고, 지속적인 고용을 만들어 국가 경제에 기여한다.</li><li>국가와 지역사회의 법규를 지키며 조화와 협력으로 함께 발전한다.</li><li>환경 관련 법규를 준수하고 환경보존과 오염방지 활동을 펼친다.</li></ul></details></div></div>
-  <div class="row"><h2 class="mid">임직원 행동방침</h2><div><ul class="dash"><li>회사의 재원을 사적인 용도로 쓰지 않는다.</li><li>기본적 인권을 존중하고, 행복하고 안정된 삶을 지원한다.</li><li>서로의 인격을 존중하며, 성희롱과 성별·연령·학연·지연·혈연·종교에 따른 차별을 하지 않는다.</li><li>경조금은 사회통념에 맞는 수준에서만 주고받는다.</li><li>고객의 이익과 만족을 위해 최선을 다한다.</li><li>거래처와 협력업체가 제공하는 식사와 향응은 정중하게 거절한다.</li></ul>
-  <p class="report"><strong>위반 신고와 조치</strong> 관리자급 감시실에서 공정거래와 윤리지침 위반 신고를 받습니다. 위반한 임직원은 감사팀의 결정에 따라 인사위원회에 회부합니다.</p>
-  <div class="desk" id="desk" hidden><h3>고충·윤리 신고 접수</h3><p>임직원과 협력사 누구나 이용할 수 있습니다. 직장 내 괴롭힘, 성희롱, 부당한 요구, 공정거래 위반 등을 알려주세요.</p>
-  <ul class="dash"><li>접수 내용은 지정된 담당자 2명만 확인합니다.</li><li>이름을 밝히지 않아도 됩니다. 처리 결과를 받으려면 연락처를 남겨 주세요.</li><li>신고를 이유로 불이익을 주지 않습니다.</li></ul>
-  <a class="go" id="deskGo" target="_blank" rel="noopener noreferrer">신고 양식 열기</a></div></div></div>
+<section id="certifications"><div class="in row"><div><h2>인증 현황</h2><p class="lead">품질, 환경, 안전보건 경영시스템 인증을 유지하고 있습니다. 인증 범위는 반도체·LCD 장비와 자동화 설비 부품의 제조와 서비스입니다.</p></div>
+  <div class="cert"><div><button class="ph fit"><img src="NTL20.jpg" alt="ISO 9001:2015 인증서" loading="lazy"></button><h3>ISO 9001:2015</h3><p>품질경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><div><button class="ph fit"><img src="NTL21.jpg" alt="ISO 14001 인증서" loading="lazy"></button><h3>ISO 14001:2015</h3><p>환경경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><div><button class="ph fit"><img src="NTL23.jpg" alt="ISO 45001 인증서" loading="lazy"></button><h3>ISO 45001:2018</h3><p>안전보건경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><!-- 위험성평가 인정서: 지금 사진은 유효기간이 2018.07~2021.07이라 뺐습니다. 새 인정서를 받으면 다시 넣으세요 --></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="in"><div><h2>제작 문의</h2>
@@ -315,15 +316,14 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
 
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""><button>닫기</button></dialog>
 
+<script src="report-config.js"></script>
 <script>
 /* ===== 문의를 받을 회사 메일 주소를 따옴표 안에 넣으세요. 예: 'sales@example.com' ===== */
 const CONTACT_EMAIL = '';
 
-/* ===== 고충·윤리 신고 양식(Microsoft Forms)의 응답 링크. 비워 두면 신고 창구가 보이지 않습니다 ===== */
-const REPORT_FORM_URL = '';
-
 const $ = id => document.getElementById(id);
-if (REPORT_FORM_URL) { $('desk').hidden = false; $('deskGo').href = REPORT_FORM_URL; }
+/* 신고 창구: report-config.js에 접수 서버 주소가 들어 있을 때만 보입니다 */
+if (typeof REPORT_API === 'string' && REPORT_API) $('desk').hidden = false;
 
 /* 메뉴 */
 const setMenu = open => { $('menu').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); $('burger').setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
