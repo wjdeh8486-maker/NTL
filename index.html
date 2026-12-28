@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NTL 주식회사 엔티엘 | 정밀 부품 가공</title>
-<meta name="description" content="주식회사 엔티엘(NTL)은 2003년부터 챔버, 샤워헤드 등 알루미늄·스테인리스 정밀 부품을 가공하고 검사하는 제조 기업입니다.">
+<title>NTL 주식회사 엔티엘 | 반도체 장비 부품 가공</title>
+<meta name="description" content="주식회사 엔티엘(NTL)은 2003년부터 챔버, 샤워헤드 등 반도체 장비용 알루미늄·스테인리스 정밀 부품을 가공하고 검사하는 제조 기업입니다.">
 <meta property="og:title" content="NTL 주식회사 엔티엘">
 <meta property="og:description" content="챔버부터 샤워헤드까지, 정밀 부품 가공 전문 기업">
 <meta property="og:type" content="website">
@@ -18,12 +18,13 @@ document.addEventListener('error', function(e){
 </script>
 <style>
 /* 색은 여기서만 바꾸면 전체에 적용됩니다 */
-:root{ --blue:#1546c4; --blue-d:#0f3596; --ink:#1c2329; --sub:#55616b; --alu:#eef0f1; --alu-d:#c9ced2; --white:#fff; }
+:root{ --blue:#1546c4; --blue-d:#0f3596; --ink:#141b23; --sub:#55616b; --alu:#eef0f1; --alu-d:#c9ced2; --white:#fff; --night:#0b1017; --sky:#6ea0ff; }
 *{ box-sizing:border-box; margin:0; min-width:0; }
 [hidden]{ display:none !important; }
 html{ scroll-behavior:smooth; scroll-padding-top:72px; }
 body{ background:var(--white); color:var(--ink); font:400 17px/1.7 'IBM Plex Sans KR','Malgun Gothic',sans-serif; word-break:keep-all; overflow-wrap:break-word; overflow-x:clip; }
 img{ display:block; width:100%; }
+figure{ margin:0; }
 a{ color:inherit; }
 button,input,textarea{ font:inherit; color:inherit; }
 :focus-visible{ outline:3px solid #ffb800; outline-offset:3px; }
@@ -46,33 +47,52 @@ button.ph{ cursor:zoom-in; }
 .ph.none::after{ content:"사진 준비 중"; position:absolute; inset:0; display:grid; place-items:center; color:var(--sub); font-size:15px; }
 
 /* 머리글 */
-header{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--alu-d); }
+header{ position:sticky; top:0; z-index:10; background:var(--night); color:#fff; border-bottom:1px solid #26303b; }
 nav{ display:flex; align-items:center; gap:28px; height:72px; }
-.logo{ text-decoration:none; font-size:30px; font-weight:700; letter-spacing:-.03em; line-height:1; color:var(--ink); margin-right:auto; }
-.logo small{ display:block; font-size:13px; font-weight:500; letter-spacing:0; color:var(--ink); margin-top:5px; }
-#menu{ display:flex; gap:26px; list-style:none; padding:0; }
+.logo{ text-decoration:none; font-size:30px; font-weight:700; letter-spacing:-.03em; line-height:1; color:#fff; margin-right:auto; }
+.logo small{ display:block; font-size:13px; font-weight:500; letter-spacing:0; color:#aebac6; margin-top:5px; }
+#menu{ display:flex; gap:clamp(14px,1.7vw,26px); list-style:none; padding:0; }
 #menu a{ text-decoration:none; font-weight:500; font-size:16px; padding-block:12px; }
-#menu a:hover{ color:var(--blue); text-decoration:underline; text-underline-offset:8px; text-decoration-thickness:2px; }
-#menu .ask{ background:var(--ink); color:#fff; padding:12px 20px; }
-#menu .ask:hover{ background:var(--blue); color:#fff; text-decoration:none; }
+#menu a:hover{ color:var(--sky); text-decoration:underline; text-underline-offset:8px; text-decoration-thickness:2px; }
+#menu .ask{ background:var(--blue); color:#fff; padding:12px 20px; }
+#menu .ask:hover{ background:var(--blue-d); color:#fff; text-decoration:none; }
 #burger{ display:none; width:48px; height:48px; border:0; background:none; cursor:pointer; }
-#burger i{ display:block; width:24px; height:2px; background:var(--ink); margin:6px auto; }
+#burger i{ display:block; width:24px; height:2px; background:#fff; margin:6px auto; }
 
-/* 첫 화면: 샤워헤드 (왼쪽 가공면, 오른쪽 도면) */
-.hero{ background:var(--alu); padding:0; overflow:hidden; }
-.hero .in{ display:grid; grid-template-columns:1fr 1.12fr; gap:clamp(24px,3vw,56px); align-items:center; min-height:min(720px,calc(100svh - 190px)); padding-block:40px; }
-.hero h1{ font-size:clamp(36px,4.5vw,62px); line-height:1.22; letter-spacing:-.035em; font-weight:700; }
-.hero p{ font-size:clamp(17px,1.4vw,19px); margin:24px 0 32px; max-width:25em; color:var(--sub); }
-.go{ display:inline-block; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; padding:14px 28px; }
-.go:hover{ background:var(--blue-d); }
-.draw{ position:relative; aspect-ratio:1200/1080; width:100%; }
-.draw svg{ position:absolute; inset:0; width:100%; height:100%; }
-.metal{ position:absolute; left:3.333%; top:10.185%; width:76.667%; aspect-ratio:1; border-radius:50%; clip-path:inset(-2% 50% -2% -2%);
-  background:conic-gradient(from 20deg,#f8fafb,#b4bbc1 9%,#eef1f3 19%,#c8cdd2 31%,#fafbfc 43%,#adb5bc 56%,#e9edf0 67%,#bfc6cb 79%,#f4f6f7 90%,#f8fafb); box-shadow:inset 0 0 0 1.5px #6d7880; }
-.an text{ font-size:27px; font-weight:500; fill:var(--ink); }
+/* 첫 화면: 가공 영상 */
+.hero{ background:var(--night); color:#fff; padding:0; position:relative; overflow:hidden; }
+.hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(11,16,23,.94) 0%,rgba(11,16,23,.78) 32%,rgba(11,16,23,0) 62%); }
+.hero .in{ position:relative; z-index:1; min-height:min(760px,calc(100svh - 176px)); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-block:56px; }
+.hero h1{ font-size:clamp(36px,4.8vw,68px); line-height:1.2; letter-spacing:-.035em; font-weight:700; }
+.hero p{ font-size:clamp(17px,1.4vw,19px); margin:24px 0 32px; max-width:24em; color:#cfd8e1; }
+.go{ display:inline-block; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; padding:14px 28px; } .go:hover{ background:var(--blue-d); }
+#stop{ position:absolute; z-index:2; right:max(20px,2vw); bottom:20px; min-height:44px; padding:0 16px; border:1px solid rgba(255,255,255,.5); background:rgba(11,16,23,.6); color:#fff; font-size:15px; cursor:pointer; }
+
+/* 반도체 장비 부품 */
+.fab{ background:var(--night); color:#fff; } .fab .lead{ color:#b7c3cf; }
+.cut{ display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(28px,4vw,64px); margin-top:40px; align-items:center; }
+.cut svg{ width:100%; height:auto; display:block; } .cut text{ font-size:17px; fill:#cfd8e1; font-weight:500; }
+.cut .p{ fill:#55616d; stroke:#8b98a5; stroke-width:1.5; cursor:pointer; transition:fill .2s; } .cut .p.on{ fill:#2c62e8; stroke:#a9c6ff; }
+.cut .etc{ fill:#1b242e; stroke:#46525e; stroke-width:1.5; } .cut .gas{ fill:none; stroke:#8fd0ff; stroke-width:2.5; stroke-dasharray:3 13; stroke-linecap:round; animation:gas 1.1s linear infinite; }
+@keyframes gas{ to{ stroke-dashoffset:-16; } }
+.parts{ list-style:none; padding:0; border-top:1px solid #3a4652; } .parts li{ border-bottom:1px solid #3a4652; }
+.parts button{ width:100%; text-align:left; background:none; border:0; color:#fff; padding:18px 14px; cursor:pointer; } .parts b{ font-size:20px; display:block; } .parts span{ color:#b7c3cf; font-size:16px; display:block; margin-top:4px; }
+.parts .on button{ background:#16233d; } .parts .on b{ color:var(--sky); }
+
+/* 가공 영상 */
+.clips{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:44px; } .clips video{ width:100%; aspect-ratio:16/9; object-fit:cover; background:var(--night); display:block; } .clips h3{ margin-top:18px; } .clips p{ color:var(--sub); }
+.know{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(20px,3vw,40px); margin-top:clamp(40px,5vw,64px); } .know div{ border-top:2px solid var(--ink); padding-top:16px; } .know p{ color:var(--sub); font-size:16px; margin-top:6px; }
+
+/* 검사 */
+.insp td:first-child{ font-weight:700; white-space:nowrap; } .insp td{ text-align:left; padding:13px 12px 13px 0; } .insp th{ text-align:left; padding-left:0; } .insp tbody tr{ cursor:auto; } .insp tbody tr:hover{ background:none; }
+
+/* 신고 창구 */
+.desk{ margin-top:24px; padding:26px 28px; background:var(--night); color:#fff; } .desk p{ color:#cfd8e1; margin:8px 0 0; } .desk ul{ color:#cfd8e1; margin:12px 0 20px; }
+.desk .dash li::before{ background:var(--sky); }
 
 /* 핵심 사양 */
-.spec{ background:var(--ink); color:#fff; } .spec dl{ display:grid; grid-template-columns:repeat(4,1fr); }
+.spec{ background:#141c26; color:#fff; } .spec dl{ display:grid; grid-template-columns:repeat(4,1fr); }
 .spec dl div{ padding:24px 20px 24px 0; } .spec dt{ color:#b9c2c9; font-size:15px; } .spec dd{ margin:0; font-size:clamp(20px,2.1vw,28px); font-weight:700; line-height:1.35; }
 
 .wide{ aspect-ratio:21/8; }
@@ -80,7 +100,7 @@ nav{ display:flex; align-items:center; gap:28px; height:72px; }
 /* 회사소개 */
 .about{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,88px); align-items:start; }
 .about p+p{ margin-top:16px; }
-.sites{ display:grid; grid-template-columns:1.6fr 1fr; gap:12px; } .sites .ph{ aspect-ratio:auto; height:clamp(240px,34vw,440px); }
+.sites{ display:grid; grid-template-columns:1.35fr 1fr; gap:12px; } .sites .ph{ aspect-ratio:auto; height:clamp(240px,34vw,440px); }
 .facts{ list-style:none; padding:0; border-top:2px solid var(--ink); }
 .facts li{ padding:13px 0; border-bottom:1px solid var(--alu-d); font-weight:500; }
 .values{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(24px,4vw,56px); border-top:1px solid #9aa5af; padding-top:32px; }
@@ -90,7 +110,7 @@ nav{ display:flex; align-items:center; gap:28px; height:72px; }
 .prod{ display:grid; grid-template-columns:minmax(180px,1fr) 4.2fr; gap:32px; padding-block:28px; border-top:1px solid #9aa5af; }
 .prod p{ color:var(--sub); font-size:16px; margin-top:8px; }
 .prod:first-of-type{ margin-top:48px; }
-.trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.trio .ph{ aspect-ratio:16/9; } .trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 
 /* 서비스 */
 .svc{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(24px,4vw,56px); margin-top:48px; }
@@ -113,12 +133,12 @@ tfoot td{ font-weight:700; border:0; border-top:2px solid var(--ink); }
 #size{ width:100%; height:auto; display:block; background:#fff; }
 #size rect{ fill:none; stroke:#8fa0b0; stroke-width:1.5; } #size rect.on{ fill:rgba(21,70,196,.16); stroke:var(--blue); stroke-width:3; }
 #sizeTxt{ margin-top:12px; font-weight:500; } .note{ color:var(--sub); font-size:15px; }
-.mc-ph{ margin-top:clamp(40px,5vw,64px); }
+.mc-ph{ margin-top:24px; aspect-ratio:auto; padding:14px; } .gear .ph{ background:#fff; } .gear .ph img{ object-fit:contain; padding:10px; }
 .gear{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:20px; }
 .gear h3{ margin-top:14px; font-size:19px; } .gear p{ color:var(--sub); font-size:16px; }
 
 /* 인증 */
-.cert{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:48px; }
+.cert{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:900px; margin-top:48px; }
 .cert .ph{ aspect-ratio:210/297; } .cert h3{ margin-top:16px; } .cert p{ color:var(--sub); font-size:16px; }
 
 /* 조직 */
@@ -128,6 +148,14 @@ tfoot td{ font-weight:700; border:0; border-top:2px solid var(--ink); }
 .crew{ margin-top:36px; } .crew .bar{ display:flex; height:56px; gap:3px; margin-top:10px; }
 .crew .bar span{ background:var(--ink); color:#fff; display:grid; place-items:center; font-weight:700; flex:var(--n) 1 0; }
 .crew .cap{ display:flex; gap:3px; font-size:15px; } .crew .cap span{ flex:var(--n) 1 0; text-align:center; min-width:38px; } .crew .bar span{ min-width:38px; }
+
+/* 경영방침, 윤리경영 */
+h2.mid{ font-size:clamp(22px,2vw,26px); }
+.charter,.dash{ padding:0; list-style:none; } .charter{ border-top:2px solid var(--ink); } .charter li{ padding:14px 0; border-bottom:1px solid var(--alu-d); font-size:18px; }
+.norm{ border-top:2px solid var(--ink); } .norm details{ border-bottom:1px solid var(--alu-d); } .norm summary{ list-style:none; cursor:pointer; padding:16px 0; font-weight:700; font-size:19px; display:flex; justify-content:space-between; }
+.norm summary::-webkit-details-marker{ display:none; } .norm summary::after{ content:"+"; font-size:26px; line-height:1; font-weight:400; color:var(--blue); } .norm details[open] summary::after{ content:"\2212"; }
+.norm .dash{ padding-bottom:18px; } .dash li{ padding:5px 0 5px 18px; position:relative; } .dash li::before{ content:""; position:absolute; left:0; top:19px; width:8px; height:2px; background:var(--blue); }
+.report{ margin-top:24px; padding:20px 22px; background:var(--alu); } .report strong{ display:block; }
 
 /* 문의 */
 .contact{ background:var(--ink); color:#fff; }
@@ -142,19 +170,22 @@ footer{ background:var(--ink); border-top:1px solid #465058; color:#cdd5dc; font
 dialog{ border:0; padding:0; margin:auto; max-width:94vw; max-height:94vh; background:#fff; } dialog::backdrop{ background:rgba(10,18,28,.85); }
 dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog button{ width:100%; height:56px; border:0; background:#fff; font-weight:700; cursor:pointer; }
 
-@media(max-width:1000px){
+@media(max-width:1080px){
+  .know{ grid-template-columns:1fr 1fr; }
   #burger{ display:block; }
-  #menu{ display:none; position:absolute; inset:72px 0 auto; background:#fff; flex-direction:column; gap:0; padding:8px 24px 24px; border-bottom:1px solid var(--alu-d); max-height:calc(100svh - 72px); overflow:auto; }
+  #menu{ display:none; position:absolute; inset:72px 0 auto; background:var(--night); flex-direction:column; gap:0; padding:8px 24px 24px; border-bottom:1px solid #26303b; max-height:calc(100svh - 72px); overflow:auto; }
   #menu.open{ display:flex; } #menu a{ display:block; padding:14px 0; font-size:18px; } #menu .ask{ text-align:center; margin-top:12px; }
-  .mct,.org,.row{ grid-template-columns:1fr; } .flow{ grid-template-columns:repeat(3,1fr); row-gap:36px; } .gear,.cert{ grid-template-columns:repeat(2,1fr); }
+  .mct,.org,.row,.cut{ grid-template-columns:1fr; } .flow{ grid-template-columns:repeat(3,1fr); row-gap:36px; } .gear{ grid-template-columns:repeat(2,1fr); }
   .prod{ grid-template-columns:1fr; gap:18px; }
 }
 @media(max-width:700px){
   body{ font-size:16px; }
-  .hero .in{ grid-template-columns:1fr; min-height:0; padding-block:44px 32px; } .an{ display:none; } .draw{ width:126%; margin:-20px 0 0 -2%; }
-  .spec dl{ grid-template-columns:1fr 1fr; padding-block:10px; } .spec dl div{ padding-block:12px; } .sites{ grid-template-columns:1fr; } .sites .ph{ height:58vw; }
+  .hero .in{ min-height:0; padding-block:44px 74vw; } .hero video{ top:auto; bottom:0; height:78vw; object-position:78% 50%; } .hero::after{ background:linear-gradient(0deg,rgba(11,16,23,0) 48vw,var(--night) 78vw); }
+  .clips{ grid-template-columns:1fr; } .cut text{ font-size:24px; } .desk{ padding:22px 18px; }
+  .spec dl{ grid-template-columns:1fr 1fr; padding-block:10px; } .spec dl div{ padding-block:12px; } .sites{ grid-template-columns:1fr; } .sites .ph{ height:52vw; }
   .flow{ grid-template-columns:1fr; gap:0; } .flow li{ border-top:0; border-left:3px solid var(--ink); padding:0 0 26px 24px; margin-left:7px; } .flow li::before{ left:-9px; top:6px; } .flow li:last-child{ border-color:transparent; }
   .about,.values,.svc,.contact .in,.solo>div{ grid-template-columns:1fr; } .wide{ aspect-ratio:16/10; }
+  .cert{ grid-template-columns:1fr; } .cert>div{ display:grid; grid-template-columns:104px 1fr; column-gap:18px; align-content:start; } .cert .ph{ grid-row:1/3; } .cert h3{ margin-top:4px; }
   .trio{ gap:6px; } th,td{ padding:10px 3px; } table{ font-size:14px; } th{ font-size:14px; }
 }
 @media(prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
@@ -165,46 +196,54 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   <a class="logo" href="#top">NTL<small>New Technology Leader</small></a>
   <button id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <ul id="menu">
-    <li><a href="#about">회사소개</a></li><li><a href="#products">제품</a></li><li><a href="#services">가공 기술</a></li><li><a href="#equipment">장비</a></li><li><a href="#certifications">인증</a></li><li><a href="#organization">조직</a></li><li><a class="ask" href="#contact">문의하기</a></li>
+    <li><a href="#about">회사소개</a></li><li><a href="#products">제품</a></li><li><a href="#services">가공 기술</a></li><li><a href="#equipment">장비</a></li><li><a href="#inspection">검사</a></li><li><a href="#certifications">인증</a></li><li><a href="#policy">경영방침</a></li><li><a href="#ethics">윤리경영</a></li><li><a class="ask" href="#contact">문의하기</a></li>
   </ul>
 </nav></header>
 
 <main id="top">
-<section class="hero"><div class="in">
-  <div><h1>대형 챔버부터<br>샤워헤드까지<br>직접 가공합니다</h1>
-  <p>NTL은 알루미늄·스테인리스 정밀 부품을 가공하고, 치수와 누설까지 검사해 납품합니다.</p>
+<section class="hero">
+  <video id="v0" src="NTL-V1.mp4" poster="NTL-V1.jpg" autoplay muted loop playsinline aria-label="샤워헤드 홀 가공 3D 영상"></video>
+  <div class="in"><h1>반도체 장비 부품을<br>정밀하게 가공합니다</h1>
+  <p>챔버, 샤워헤드, 블록 플레이트. NTL은 알루미늄과 스테인리스 부품을 가공하고, 치수와 누설까지 검사해 납품합니다.</p>
   <a class="go" href="#contact">제작 문의하기</a></div>
-  <div class="draw" role="img" aria-label="왼쪽은 가공된 샤워헤드, 오른쪽은 같은 부품의 도면"><div class="metal"></div>
-  <svg viewBox="-500 -570 1200 1080" aria-hidden="true">
-    <path d="M0-460A460 460 0 0 1 0 460Z" fill="#fff" stroke="#1c2329" stroke-width="3"/>
-    <g fill="none" stroke="#7b868e" stroke-width="1.5"><path d="M0-436A436 436 0 0 0 0 436M0-408A408 408 0 0 0 0 408"/></g>
-    <g fill="none" stroke="#1c2329" stroke-width="1.5"><path d="M0-436A436 436 0 0 1 0 436M0-408A408 408 0 0 1 0 408"/><path id="hR"/></g>
-    <path id="hL" fill="#2a343b"/>
-    <path d="M0-510V505M-490 0H490" stroke="#1546c4" stroke-width="2" stroke-dasharray="34 8 6 8"/>
-    <g class="an" fill="none" stroke="#1546c4" stroke-width="2"><path d="M-460-20V-535M460-20V-535M-460-518H460"/><path d="M-460-518l24-7v14zM460-518l-24-7v14z" fill="#1546c4"/>
-      <path d="M422-88L545-190H690M283-0L545 120H690M298 298L545 390H690"/><circle cx="283" cy="0" r="17"/>
-      <g stroke="none"><text x="0" y="-530" text-anchor="middle">외경</text><text x="552" y="-202">체결 홀</text><text x="552" y="108">홀 배열</text><text x="552" y="378">실링면</text></g></g>
-  </svg></div>
-</div></section>
+  <button id="stop">영상 멈춤</button>
+</section>
 
 <div class="spec"><div class="in"><dl><div><dt>최대 가공 크기</dt><dd>4,000 × 2,100mm</dd></div><div><dt>머시닝센터</dt><dd>26대</dd></div><div><dt>측정·누설 검사 장비</dt><dd>7대</dd></div><div><dt>생산 거점</dt><dd>1공장·2공장</dd></div></dl></div></div>
 
+<section id="parts" class="fab"><div class="in"><h2>반도체 장비 안에서 쓰이는 부품을 만듭니다</h2><p class="lead">공정 가스가 웨이퍼에 닿기까지 지나는 핵심 부품입니다. 그림이나 이름을 눌러 보세요.</p>
+  <div class="cut"><svg viewBox="0 0 760 520" role="img" aria-label="반도체 공정 챔버 단면. 가스가 블록 플레이트와 샤워헤드를 지나 웨이퍼로 내려간다">
+    <path class="p on" data-k="0" d="M70 150H150V400H290V470H470V400H610V150H690V500H70Z"/>
+    <path class="etc" d="M70 92H350V40H410V92H690V144H610V126H150V144H70Z"/>
+    <path class="p" data-k="1" d="M190 150H570V172H190Z"/><path class="p" data-k="2" d="M150 204H610V240H150Z"/>
+    <g id="slots" stroke="#0b1017" stroke-width="4"></g>
+    <path class="etc" d="M235 338H525V372H405V470H355V372H235Z"/><path d="M245 330H515" stroke="#c9b7ff" stroke-width="7"/>
+    <g id="gas"></g>
+    <text x="428" y="64">가스 공급</text><text x="154" y="337">웨이퍼</text><text x="380" y="363" text-anchor="middle" style="fill:#aab6c2">히터</text><text x="300" y="492" text-anchor="middle" style="fill:#fff">배기</text>
+  </svg>
+  <ol class="parts" id="plist"><li class="on"><button data-k="0"><b>챔버 (Chamber)</b><span>공정이 이루어지는 진공 용기입니다. 크기가 크고 밀폐면이 많아 대형 설비와 누설 검사가 필요합니다.</span></button></li><li><button data-k="1"><b>블록 플레이트 (Block plate)</b><span>들어온 가스를 먼저 넓게 나누어 샤워헤드로 보냅니다.</span></button></li><li><button data-k="2"><b>샤워헤드 (Shower head)</b><span>수많은 홀로 가스를 웨이퍼 위에 고르게 뿌립니다. 홀의 크기와 위치가 품질을 좌우합니다.</span></button></li></ol></div>
+  <p class="note" style="color:#8b98a5;margin-top:24px">이해를 돕기 위한 일반적인 구조이며, 실제 구조는 장비마다 다릅니다.</p>
+</div></section>
+
 <section id="about"><div class="in">
   <div class="row"><h2>2003년부터 정밀 부품을 만들어 왔습니다</h2><div class="about"><div>
-    <p>NTL은 정밀 산업용 부품 제조 기업입니다. 40명의 전문 인력이 가공, 측정, 누설 검사를 맡고 있습니다.</p>
+    <p>NTL은 반도체 장비용 정밀 부품을 만드는 제조 기업입니다. 40명의 전문 인력이 가공, 측정, 누설 검사를 맡고 있습니다.</p>
     <p>EUGENE TECH, APTC, APET 등 국내 주요 기업의 협력사로 일하고 있습니다.</p></div>
     <ul class="facts"><li>2003년 NTL TECH 설립, 2005년 법인 전환</li><li>ISO 9001 품질경영시스템 인증</li><li>클린룸 및 신뢰성 평가 라인 구축</li><li>스마트팩토리 구축, 2공장 확장</li></ul></div></div>
-  <div class="sites block"><div class="ph"><img src="NTL0.jpg" alt="NTL 공장"></div><div class="ph"><img src="NTL1.jpg" alt="NTL 회사 전경" loading="lazy"></div></div>
+  <div class="sites block"><div class="ph"><img src="NTL1.jpg" alt="NTL 회사 전경"></div><div class="ph"><img src="NTL0.jpg" alt="가공 중인 부품" loading="lazy"></div></div>
 </div></section>
 
 <section id="products" class="alu"><div class="in"><h2>주요 제품</h2><p class="lead">알루미늄, 스테인리스, 특수 소재를 가공합니다. 사진을 누르면 크게 볼 수 있습니다.</p>
   <article class="prod"><div><h3>Chamber</h3><p>알루미늄 대형 정밀 가공 부품</p></div><div class="trio"><button class="ph"><img src="NTL24.jpg" alt="Chamber 1" loading="lazy"></button><button class="ph"><img src="NTL25.jpg" alt="Chamber 2" loading="lazy"></button><button class="ph"><img src="NTL26.jpg" alt="Chamber 3" loading="lazy"></button></div></article>
   <article class="prod"><div><h3>Shower head</h3><p>다양한 크기와 사양의 샤워헤드</p></div><div class="trio"><button class="ph"><img src="NTL11.jpg" alt="Shower head 1" loading="lazy"></button><button class="ph"><img src="NTL12.jpg" alt="Shower head 2" loading="lazy"></button><button class="ph"><img src="NTL13.jpg" alt="Shower head 3" loading="lazy"></button></div></article>
   <article class="prod"><div><h3>Welding parts</h3><p>고정밀 용접 부품</p></div><div class="trio"><button class="ph"><img src="NTL14.jpg" alt="Welding parts 1" loading="lazy"></button><button class="ph"><img src="NTL15.jpg" alt="Welding parts 2" loading="lazy"></button><button class="ph"><img src="NTL16.jpg" alt="Welding parts 3" loading="lazy"></button></div></article>
-  <article class="prod"><div><h3>특수 소재 부품</h3><p>스테인리스와 특수 소재 가공 부품</p></div><div class="trio"><button class="ph"><img src="NTL27.jpg" alt="특수 소재 부품 1" loading="lazy"></button><button class="ph"><img src="NTL28.jpg" alt="특수 소재 부품 2" loading="lazy"></button><button class="ph"><img src="NTL29.jpg" alt="특수 소재 부품 3" loading="lazy"></button></div></article>
+  <article class="prod"><div><h3>특수 소재 부품</h3><p>금속 이외의 특수 소재로 만드는 링, 판재 부품</p></div><div class="trio"><button class="ph"><img src="NTL27.jpg" alt="특수 소재 부품 1" loading="lazy"></button><button class="ph"><img src="NTL28.jpg" alt="특수 소재 부품 2" loading="lazy"></button><button class="ph"><img src="NTL29.jpg" alt="특수 소재 부품 3" loading="lazy"></button></div></article>
 </div></section>
 
 <section id="services"><div class="in"><h2>가공 기술</h2>
+  <div class="clips"><figure><video data-lazy src="NTL-V2.mp4" poster="NTL-V2.jpg" muted loop playsinline preload="none" aria-label="챔버 면 가공 3D 영상"></video><h3>챔버 면 가공</h3><p>대형 블록의 기준면을 먼저 만든 뒤 포켓과 체결 홀을 가공합니다.</p></figure><figure><video data-lazy src="NTL-V3.mp4" poster="NTL-V3.jpg" muted loop playsinline preload="none" aria-label="3차원 측정 3D 영상"></video><h3>3차원 측정</h3><p>측정 프로브가 지점마다 접촉해 도면 치수와 비교합니다.</p></figure></div>
+  <p class="note" style="margin-top:12px">영상은 가공 과정을 보여드리기 위해 제작한 3D 영상입니다.</p>
+  <div class="know"><div><h3>대형 가공</h3><p>최대 4,000 × 2,100mm 설비로 챔버를 가공합니다.</p></div><div><h3>다수 홀 가공</h3><p>샤워헤드와 블록 플레이트의 홀을 도면 배열대로 가공합니다.</p></div><div><h3>체결부 가공</h3><p>TAP과 PIN 자리를 가공하고 볼트 체결 상태까지 확인합니다.</p></div><div><h3>표면 처리</h3><p>폴리싱 전용 라인에서 표면 상태와 광택을 관리합니다.</p></div></div>
   <div class="svc"><article><div class="ph"><img src="NTL3.jpg" alt="머시닝 작업" loading="lazy"></div><h3>Machining</h3><p>5축 가공기와 Dual Head MCT 등 대형 설비로 복잡한 형상도 정밀하게 가공합니다. 소형 부품부터 대형 챔버까지 대응합니다.</p></article>
   <article><div class="ph"><img src="NTL2.jpg" alt="폴리싱 작업" loading="lazy"></div><h3>Polishing</h3><p>금속 폴리싱 전용 라인을 갖추고 있습니다. 숙련된 기술자가 부품에 맞춰 표면 상태와 광택을 관리합니다.</p></article></div>
   <div class="block" id="process"><h2>소재 입고부터 납품까지 단계마다 확인합니다</h2>
@@ -212,25 +251,42 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
 </div></section>
 
 <section id="equipment" class="alu"><div class="in"><h2>보유 장비</h2><p class="lead">소형 부품용 750 × 400mm부터 대형 챔버용 4,000 × 2,100mm까지, 크기에 맞는 설비로 가공합니다.</p>
-  <div class="mct"><div><svg id="size" viewBox="0 0 640 380" role="img" aria-label="머시닝센터별 가공 크기 비교"></svg><p id="sizeTxt" aria-live="polite"></p><p class="note">표에서 장비를 누르면 가공 크기를 같은 비율로 비교할 수 있습니다.</p></div>
+  <div class="mct"><div><svg id="size" viewBox="0 0 640 380" role="img" aria-label="머시닝센터별 가공 크기 비교"></svg><p id="sizeTxt" aria-live="polite"></p><p class="note">표에서 장비를 누르면 가공 크기를 같은 비율로 비교할 수 있습니다.</p><div class="ph fit mc-ph"><img src="NTL5.jpg" alt="대형 머시닝센터" loading="lazy"></div></div>
   <table><caption>머시닝센터</caption><thead><tr><th>구분</th><th>규격(mm)</th><th>1공장</th><th>2공장</th><th>용도</th></tr></thead><tbody id="mc"></tbody><tfoot><tr><td colspan="2">합계 26대</td><td>7</td><td>19</td><td></td></tr></tfoot></table></div>
-  <div class="ph wide mc-ph"><img src="NTL5.jpg" alt="머시닝센터" loading="lazy"></div>
   <div class="gear"><div><div class="ph"><img src="NTL6.jpg" alt="선반과 밀링" loading="lazy"></div><h3>선반·밀링 9대</h3><p>선반 6대, 밀링 3대</p></div><div><div class="ph"><img src="NTL7.jpg" alt="3차원 측정기" loading="lazy"></div><h3>3차원 측정기 3대</h3><p>치수 정밀 측정</p></div><div><div class="ph"><img src="NTL8.jpg" alt="비접촉 측정기" loading="lazy"></div><h3>비접촉 측정기 2대</h3><p>초정밀 비접촉 측정</p></div><div><div class="ph"><img src="NTL9.jpg" alt="헬륨 누설 검사기" loading="lazy"></div><h3>He leak detector 2대</h3><p>헬륨 누설 검사</p></div></div>
 </div></section>
 
-<section id="certifications"><div class="in"><h2>인증 현황</h2><p class="lead">품질·환경·안전보건 경영시스템을 인증받고, 위험성평가 인정을 받았습니다.</p>
-  <div class="cert"><div><button class="ph fit"><img src="NTL20.jpg" alt="ISO 9001:2015 인증서" loading="lazy"></button><h3>ISO 9001:2015</h3><p>품질경영시스템<br>QEC Certification<br>2024.04 ~ 2027.04</p></div><div><button class="ph fit"><img src="NTL21.jpg" alt="ISO 14001 인증서" loading="lazy"></button><h3>ISO 14001</h3><p>환경경영시스템<br>2024.04 ~ 2027.04</p></div><div><button class="ph fit"><img src="NTL23.jpg" alt="ISO 45001 인증서" loading="lazy"></button><h3>ISO 45001</h3><p>안전보건경영시스템<br>2024.04 ~ 2027.04</p></div><div><button class="ph fit"><img src="NTL22.jpg" alt="위험성평가 인정서" loading="lazy"></button><h3>위험성평가 인정</h3><p>한국산업안전보건공단<br>2024.07 ~ 2027.07</p></div></div>
+<section id="inspection"><div class="in row"><div><h2>검사</h2><p class="lead">제품 사양에 맞는 검사를 거친 뒤 출하합니다. 검사 이력은 자체 품질관리 시스템에서 S/N별로 관리합니다.</p></div>
+  <table class="insp"><thead><tr><th>검사</th><th>확인 내용</th></tr></thead><tbody><tr><td>외관 검사</td><td>긁힘, 찍힘, 오염 등 표면 상태</td></tr><tr><td>치수 측정</td><td>3차원 측정기로 도면 치수와 위치 확인</td></tr><tr><td>비접촉 측정</td><td>샤워헤드 홀 등 접촉하기 어려운 부위 측정</td></tr><tr><td>볼트 체결 검사</td><td>TAP에 볼트를 체결해 나사 상태 확인</td></tr><tr><td>누설 검사 (Leak)</td><td>헬륨 누설 검사기로 밀폐 상태 확인</td></tr><tr><td>유량 검사 (Flow)</td><td>가스가 지나는 부품의 흐름 확인</td></tr><tr><td>가압 검사</td><td>압력을 가해 이상 여부 확인</td></tr></tbody></table>
 </div></section>
 
-<section id="organization" class="alu"><div class="in"><div class="org"><div><h2>조직 구조</h2><p class="lead">대표이사 박용운</p>
-  <dl class="dept"><div><dt>영업본부</dt><dd>국내외 고객 관리, 판매·마케팅</dd></div><div><dt>기술본부</dt><dd>제품 개발, 기술 지원</dd></div><div><dt>생산본부</dt><dd>제조·생산, 품질 관리</dd></div><div><dt>관리본부</dt><dd>재무·인사, 행정</dd></div></dl>
+<section id="certifications" class="alu"><div class="in"><h2>인증 현황</h2><p class="lead">품질, 환경, 안전보건 경영시스템 인증을 유지하고 있습니다. 인증 범위는 반도체·LCD 장비와 자동화 설비 부품의 제조와 서비스입니다.</p>
+  <div class="cert"><div><button class="ph fit"><img src="NTL20.jpg" alt="ISO 9001:2015 인증서" loading="lazy"></button><h3>ISO 9001:2015</h3><p>품질경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><div><button class="ph fit"><img src="NTL21.jpg" alt="ISO 14001 인증서" loading="lazy"></button><h3>ISO 14001:2015</h3><p>환경경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><div><button class="ph fit"><img src="NTL23.jpg" alt="ISO 45001 인증서" loading="lazy"></button><h3>ISO 45001:2018</h3><p>안전보건경영시스템<br>Korea Int’l Standards Certification (KIC)<br>2024.04.08 ~ 2027.04.07</p></div><!-- 위험성평가 인정서: 지금 사진은 유효기간이 2018.07~2021.07이라 뺐습니다. 새 인정서를 받으면 다시 넣으세요 --></div>
+</div></section>
+
+<section id="organization"><div class="in"><div class="org"><div><h2>조직 구조</h2><p class="lead">대표이사 박용운</p>
   <div class="crew"><h3>전체 인원 40명</h3><div class="bar"><span style="--n:25">25</span><span style="--n:7">7</span><span style="--n:5">5</span><span style="--n:3">3</span></div><div class="cap"><span style="--n:25">제조</span><span style="--n:7">품질</span><span style="--n:5">영업</span><span style="--n:3">관리</span></div><p style="margin-top:14px">이 가운데 10명은 경력 10년 이상입니다.</p></div></div>
   <button class="ph fit"><img src="NTL18.jpg" alt="NTL 상세 조직도" loading="lazy"></button></div>
-  <div class="values block" id="philosophy"><div><h3>품질혁신</h3><p>고객의 요구를 넘어서는 품질을 꾸준히 제공합니다.</p></div><div><h3>지속적 성장</h3><p>기술 개발과 인재 양성에 투자합니다.</p></div><div><h3>원가혁신</h3><p>생산 효율을 높여 고객에게 더 나은 가치를 돌려드립니다.</p></div></div>
+</div></section>
+
+<section id="policy" class="alu"><div class="in"><h2>경영방침</h2>
+  <div class="values" id="philosophy" style="margin-top:36px"><div><h3>품질혁신</h3><p>고객의 요구를 넘어서는 품질을 꾸준히 제공합니다.</p></div><div><h3>지속적 성장</h3><p>기술 개발과 인재 양성에 투자합니다.</p></div><div><h3>원가혁신</h3><p>생산 효율을 높여 고객에게 더 나은 가치를 돌려드립니다.</p></div></div>
+  <div class="row block"><h2 class="mid">품질방침</h2><ul class="charter"><li>품질경영시스템을 정착시키고 표준을 준수한다.</li><li>합리적인 목표를 세우고, 목표와 현실의 차이를 객관적으로 분석해 지속적으로 개선한다.</li><li>고객의 요구를 정확히 파악하고, 고객의 의견을 살펴 개선한다.</li><li>품질, 가격, 납기에서 고객감동을 실현한다.</li><li>교육훈련으로 전문가를 양성한다.</li><li>방침과 절차에 따라 업무를 수행한다.</li></ul></div>
+</div></section>
+
+<section id="ethics"><div class="in">
+  <div class="row"><div><h2>윤리경영</h2><p class="lead">깨끗하고 정직한 조직문화를 바탕으로 윤리헌장을 정하고, 업무와 의사결정의 기준으로 삼습니다.</p></div>
+  <div><h3>윤리헌장</h3><ul class="charter" style="margin-top:12px"><li>투명경영과 정도경영을 바탕으로, 정정당당한 경쟁과 우호적인 협력으로 공정한 거래문화를 만든다.</li><li>열린 사고로 기본과 원칙에 충실하며, 명예와 품위를 지킨다.</li><li>고객을 최우선으로 생각하는 사명감으로 고객 감동의 경영방침을 실천한다.</li><li>정직과 신뢰로 노사화합을 이루고, 나눔과 배려로 하나가 되는 신문화 창조에 앞장선다.</li></ul></div></div>
+  <div class="row"><h2 class="mid">윤리규범</h2><div class="norm"><details open><summary>임직원 기본윤리</summary><ul class="dash"><li>맡은 직무를 성실하게 수행하고, 단체생활에 필요한 질서와 규율을 지킨다.</li><li>회사의 명예를 훼손하는 언행을 하지 않는다.</li><li>직무상 기밀은 재직 중은 물론 퇴직 후에도 외부에 누설하지 않는다.</li><li>회사의 허가 없이 다른 직무를 겸하거나 영리사업에 종사하지 않는다.</li><li>거래관계에 있는 자로부터 부당한 사례나 증여를 받지 않는다.</li></ul></details><details><summary>상호 존중</summary><ul class="dash"><li>서로의 알 권리를 존중하고 신뢰관계를 쌓는다.</li><li>이해관계자에게 경영성과와 기업정보를 관계 법령에 따라 적법하게 공개한다.</li><li>적법한 회계기준에 따라 경영활동과 재무상태를 기록하고 관리한다.</li><li>건전한 기업활동을 해치는 부조리를 과감히 없앤다.</li></ul></details><details><summary>고객만족</summary><ul class="dash"><li>고객만족을 최우선으로, 고객의 입장에서 생각하고 행동한다.</li><li>고객의 의견을 존중하고 만족과 감동을 주는 서비스를 제공한다.</li></ul></details><details><summary>공정한 거래</summary><ul class="dash"><li>정정당당한 방법으로 거래하고 선의의 경쟁 원칙을 지킨다.</li><li>서로 대등한 지위에서 정당하고 공정하게 거래한다.</li><li>경쟁사의 정보와 영업비밀을 부당하게 취득하거나 경쟁사를 비방하지 않는다.</li><li>다른 회사의 사업활동과 관습을 존중하고, 관계 법령에 따라 거래한다.</li><li>거래를 희망하는 모든 업체에 평등한 기회를 주고 공정하게 평가하며, 우월적 지위를 이용해 부당한 요구를 하지 않는다.</li><li>신뢰를 바탕으로 함께 발전하는 투명한 거래질서를 만든다.</li><li>혈연·지연·학연 등 특수한 관계를 이유로 부당한 이익을 주고받지 않는다.</li><li>협력사의 성장을 적극 지원하고 공동 발전을 추구한다.</li></ul></details><details><summary>사회적 책임과 의무</summary><ul class="dash"><li>질 높은 제품을 개발하고 생산해 삶의 질 개선에 이바지한다.</li><li>사회공헌활동에 적극 참여해 신뢰받는 기업의 책임을 다한다.</li><li>성실하게 납세하고, 지속적인 고용을 만들어 국가 경제에 기여한다.</li><li>국가와 지역사회의 법규를 지키며 조화와 협력으로 함께 발전한다.</li><li>환경 관련 법규를 준수하고 환경보존과 오염방지 활동을 펼친다.</li></ul></details></div></div>
+  <div class="row"><h2 class="mid">임직원 행동방침</h2><div><ul class="dash"><li>회사의 재원을 사적인 용도로 쓰지 않는다.</li><li>기본적 인권을 존중하고, 행복하고 안정된 삶을 지원한다.</li><li>서로의 인격을 존중하며, 성희롱과 성별·연령·학연·지연·혈연·종교에 따른 차별을 하지 않는다.</li><li>경조금은 사회통념에 맞는 수준에서만 주고받는다.</li><li>고객의 이익과 만족을 위해 최선을 다한다.</li><li>거래처와 협력업체가 제공하는 식사와 향응은 정중하게 거절한다.</li></ul>
+  <p class="report"><strong>위반 신고와 조치</strong> 관리자급 감시실에서 공정거래와 윤리지침 위반 신고를 받습니다. 위반한 임직원은 감사팀의 결정에 따라 인사위원회에 회부합니다.</p>
+  <div class="desk" id="desk" hidden><h3>고충·윤리 신고 접수</h3><p>임직원과 협력사 누구나 이용할 수 있습니다. 직장 내 괴롭힘, 성희롱, 부당한 요구, 공정거래 위반 등을 알려주세요.</p>
+  <ul class="dash"><li>접수 내용은 지정된 담당자 2명만 확인합니다.</li><li>이름을 밝히지 않아도 됩니다. 처리 결과를 받으려면 연락처를 남겨 주세요.</li><li>신고를 이유로 불이익을 주지 않습니다.</li></ul>
+  <a class="go" id="deskGo" target="_blank" rel="noopener noreferrer">신고 양식 열기</a></div></div></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="in"><div><h2>제작 문의</h2>
-  <dl><div><dt>회사명</dt><dd>주식회사 엔티엘 (NTL)</dd></div><div><dt>대표이사</dt><dd>박용운</dd></div><div><dt>공장 위치</dt><dd>경기도 화성시 신리 304-6<br>경기도 화성시 양감면 대양리 768</dd></div><div><dt>업무 시간</dt><dd>평일 09:00 - 18:00</dd></div><div id="mailRow" hidden><dt>이메일</dt><dd><a id="mailTo"></a></dd></div></dl></div>
+  <dl><div><dt>회사명</dt><dd>주식회사 엔티엘 (NTL)</dd></div><div><dt>대표이사</dt><dd>박용운</dd></div><div><dt>공장 위치</dt><dd>경기도 화성시 정남면 신백길92번길&nbsp;19<br>경기도 화성시 양감면 대양리 768</dd></div><div><dt>업무 시간</dt><dd>평일 09:00 - 18:00</dd></div><div id="mailRow" hidden><dt>이메일</dt><dd><a id="mailTo"></a></dd></div></dl></div>
   <form id="form"><label>회사명<input id="f-co" required autocomplete="organization"></label><label>이메일<input id="f-em" type="email" required autocomplete="email"></label><label>전화번호<input id="f-tel" type="tel" required autocomplete="tel"></label><label>제목<input id="f-sub" required></label><label>문의 내용<textarea id="f-msg" rows="5" required></textarea></label><button id="send">메일로 문의하기</button><p id="formMsg" role="status"></p></form>
 </div></section>
 </main>
@@ -242,7 +298,11 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
 /* ===== 문의를 받을 회사 메일 주소를 따옴표 안에 넣으세요. 예: 'sales@example.com' ===== */
 const CONTACT_EMAIL = '';
 
+/* ===== 고충·윤리 신고 양식(Microsoft Forms)의 응답 링크. 비워 두면 신고 창구가 보이지 않습니다 ===== */
+const REPORT_FORM_URL = '';
+
 const $ = id => document.getElementById(id);
+if (REPORT_FORM_URL) { $('desk').hidden = false; $('deskGo').href = REPORT_FORM_URL; }
 
 /* 메뉴 */
 const setMenu = open => { $('menu').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); $('burger').setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
@@ -250,11 +310,20 @@ $('burger').onclick = () => setMenu(!$('menu').classList.contains('open'));
 $('menu').onclick = e => { if (e.target.closest('a')) setMenu(false); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-/* 첫 화면 샤워헤드 홀 배열: 왼쪽은 가공된 홀, 오른쪽은 도면 선 */
-{ let L = '', R = ''; const hole = (x, y, r) => { const d = `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0`; if (x < -r) L += d; else if (x > r) R += d; };
-  for (let k = 1; k <= 16; k++) for (let i = 0; i < k * 6; i++) { const a = i * Math.PI / (k * 3); hole(k * 23.6 * Math.cos(a), k * 23.6 * Math.sin(a), 5); }
-  for (let i = 0; i < 24; i++) { const a = (i + .5) * Math.PI / 12; hole(422 * Math.cos(a), 422 * Math.sin(a), 8); }
-  $('hL').setAttribute('d', L); $('hR').setAttribute('d', R); }
+/* 영상: 화면에 보일 때만 재생, 움직임 줄이기 설정이면 자동 재생 안 함 */
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches, v0 = $('v0');
+const label = () => $('stop').textContent = v0.paused ? '영상 재생' : '영상 멈춤';
+v0.onplay = v0.onpause = label; $('stop').onclick = () => v0.paused ? v0.play() : v0.pause();
+if (still) v0.pause();
+const watch = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
+document.querySelectorAll('video[data-lazy]').forEach(v => { if (still) v.controls = true; else watch.observe(v); });
+v0.onerror = () => $('stop').hidden = true;
+
+/* 챔버 단면 그림 */
+$('slots').innerHTML = [220,300,380,460,540].map(x => `<path d="M${x} 148V174"/>`).join('') + Array.from({length:19}, (_, i) => `<path d="M${200 + i * 20} 202V242"/>`).join('');
+$('gas').innerHTML = ['M380 20V136'].concat([220,300,380,460,540].map(x => `M380 136L${x} 148V198`), Array.from({length:10}, (_, i) => `M${200 + i * 40} 206V318`), ['M222 322V385L320 415V500','M538 322V385L440 415V500']).map(d => `<path class="gas" d="${d}"/>`).join('');
+const pick = k => { document.querySelectorAll('.cut .p').forEach(e => e.classList.toggle('on', e.dataset.k === k)); document.querySelectorAll('#plist li').forEach((l, i) => l.classList.toggle('on', i === +k)); };
+document.querySelector('.cut').onclick = e => { const t = e.target.closest('[data-k]'); if (t) pick(t.dataset.k); };
 
 /* 머시닝센터: 숫자를 고치면 표와 그림이 같이 바뀝니다 [구분, 규격, 1공장, 2공장, 용도] */
 const MC = [
