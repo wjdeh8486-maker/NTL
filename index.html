@@ -175,7 +175,7 @@ form{ display:grid; gap:16px; align-content:start; } label{ font-size:15px; font
 input,textarea{ width:100%; padding:13px 14px; border:0; border-radius:0; background:#fff; color:var(--ink); font-size:16px; }
 form button{ border:0; background:var(--blue); color:#fff; font-weight:700; padding:16px; cursor:pointer; } form button:disabled{ opacity:.55; cursor:not-allowed; }
 #formMsg{ font-weight:500; }
-footer{ background:var(--ink); border-top:1px solid #465058; color:#cdd5dc; font-size:15px; padding-block:32px; }
+footer .in{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; } #staff{ border:1px solid #7c8894; color:#fff; padding:11px 18px; text-decoration:none; } #staff[hidden]{ display:none; } #staff:hover,#staff:focus-visible{ background:#fff; color:var(--ink); } footer{ background:var(--ink); border-top:1px solid #465058; color:#cdd5dc; font-size:15px; padding-block:32px; }
 
 dialog{ border:0; padding:0; margin:auto; max-width:94vw; max-height:94vh; background:#fff; } dialog::backdrop{ background:rgba(10,18,28,.85); }
 dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog button{ width:100%; height:56px; border:0; background:#fff; font-weight:700; cursor:pointer; }
@@ -313,7 +313,7 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   <form id="form"><label>회사명<input id="f-co" required autocomplete="organization"></label><label>이메일<input id="f-em" type="email" required autocomplete="email"></label><label>전화번호<input id="f-tel" type="tel" required autocomplete="tel"></label><label>제목<input id="f-sub" required></label><label>문의 내용<textarea id="f-msg" rows="5" required></textarea></label><button id="send">메일로 문의하기</button><p id="formMsg" role="status"></p></form>
 </div></section>
 </main>
-<footer><div class="in"><p>주식회사 엔티엘 (New Technology Leader)</p><p>© NTL. All rights reserved.</p></div></footer>
+<footer><div class="in"><div><p>주식회사 엔티엘 (New Technology Leader)</p><p>© NTL. All rights reserved.</p></div><a id="staff" href="report-admin.html" hidden>고충 처리 담당자 로그인</a></div></footer>
 
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""><button>닫기</button></dialog>
 
@@ -324,7 +324,7 @@ const CONTACT_EMAIL = '';
 
 const $ = id => document.getElementById(id);
 /* 신고 창구: report-config.js에 접수 서버 주소가 들어 있을 때만 보입니다 */
-if (typeof REPORT_API === 'string' && REPORT_API) $('desk').hidden = false;
+if (typeof REPORT_API === 'string' && REPORT_API) $('desk').hidden = $('staff').hidden = false;
 
 /* 메뉴 */
 const setMenu = open => { $('menu').classList.toggle('open', open); $('burger').setAttribute('aria-expanded', open); $('burger').setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); };
