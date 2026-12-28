@@ -10,11 +10,16 @@ const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')
 const sha = async t => hex(await S.digest('SHA-256', te.encode(t)));
 const RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
 
+let ONCE = false;
 async function api(action, body = {}) {
   if (typeof REPORT_API !== 'string' || !REPORT_API) throw new Error('접수 서버가 아직 연결되지 않았습니다.');
-  let r;
-  try { r = await (await fetch(REPORT_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, ...body }) })).json(); }
-  catch (e) { throw new Error('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'); }
+  let r; const pack = JSON.stringify({ action, ...body });
+  /* 응답만 끊긴 경우 같은 내용을 한 번 더 보낸다. 서버가 중복을 거르는 버전(once)일 때만 */
+  for (let left = ONCE && ['submit', 'say', 'update'].includes(action) ? 1 : 0; !r; left--) {
+    try { r = await (await fetch(REPORT_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: pack })).json(); }
+    catch (e) { if (left < 1) throw new Error('서버의 응답을 받지 못했습니다. 인터넷 연결을 확인하고 내용을 그대로 둔 채 다시 눌러 주세요.'); await new Promise(z => setTimeout(z, 1500)); }
+  }
+  if (action === 'config' && r.once) ONCE = true;
   if (!r.ok) throw new Error(r.error || '처리하지 못했습니다.');
   return r;
 }

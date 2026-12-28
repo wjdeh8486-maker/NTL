@@ -28,7 +28,7 @@
 </main>
 <script src="report-config.js"></script><script src="report-common.js"></script>
 <script>
-let officers = null, cur = null;
+let officers = null, cur = null, last = null;
 $('kind').innerHTML = '<option value="">선택하세요</option>' + KINDS.map(k => `<option>${k}</option>`).join('');
 const tab = b => { $('p1').hidden = b; $('p2').hidden = !b; $('t1').setAttribute('aria-pressed', !b); $('t2').setAttribute('aria-pressed', b); };
 $('t1').onclick = () => tab(false); $('t2').onclick = () => tab(true);
@@ -36,10 +36,11 @@ $('named').onchange = e => { $('me').hidden = !e.target.checked; for (const i of
 (async () => { try { const r = await api('config'); if (!r.ready) throw new Error('담당자 등록이 끝나지 않아 아직 접수할 수 없습니다.'); officers = r.officers; } catch (e) { $('off').textContent = e.message; $('off').hidden = false; $('send').disabled = true; } })();
 $('f').onsubmit = e => { e.preventDefault(); busy($('send'), $('m1'), async () => {
   if ($('hp').value) throw new Error('접수하지 못했습니다.');
-  const v = i => $(i).value.trim(), code = newCode(), named = $('named').checked;
+  const v = i => $(i).value.trim(), named = $('named').checked;
   if (v('text').length < 5) throw new Error('내용을 조금 더 자세히 적어 주세요.');
-  const data = await sealFor(officers, { kind: v('kind'), who: v('who'), day: v('day'), where: v('where'), text: v('text'), want: v('want'), name: named ? v('name') : '', contact: named ? v('contact') : '', code });
-  const r = await api('submit', { token: await codeToken(code), data });
+  const d = { kind: v('kind'), who: v('who'), day: v('day'), where: v('where'), text: v('text'), want: v('want'), name: named ? v('name') : '', contact: named ? v('contact') : '' }, same = JSON.stringify(d);
+  if (!last || last.same !== same) { const c = newCode(); last = { same, code: c, token: await codeToken(c), data: await sealFor(officers, { ...d, code: c }) }; }   /* 다시 눌러도 같은 신고로 보냄 */
+  const code = last.code, r = await api('submit', { token: last.token, data: last.data }); last = null;
   $('dNo').textContent = r.no; $('dCode').textContent = code; $('f').reset(); $('me').hidden = true; $('f').hidden = true; $('done').hidden = false; scrollTo(0, 0);
 }); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(`NTL 고충·윤리 신고\n접수번호: ${$('dNo').textContent}\n확인코드: ${$('dCode').textContent}`); $('m2').textContent = '복사했습니다. 안전한 곳에 붙여 넣어 두세요.'; } catch (e) { $('m2').textContent = '복사가 안 됩니다. 화면을 보고 적어 주세요.'; } };
