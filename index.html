@@ -168,21 +168,21 @@ h2.mid{ font-size:clamp(22px,2vw,26px); }
 .report{ padding:20px 22px; background:var(--alu); } .report strong{ display:block; }
 
 /* 문의 */
-.contact{ background:var(--alu); color:var(--ink); }
+.maps{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,3vw,48px); margin-top:36px; } .maps iframe{ display:block; width:100%; height:clamp(280px,26vw,460px); border:0; background:var(--alu); margin-bottom:20px; } .maps p{ margin:6px 0 0; } .maps span{ color:var(--sub); font-size:.92em; } #location .lead a{ color:var(--blue); } .ways{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; } .ways a{ border:1px solid var(--ink); color:var(--ink); padding:11px 18px; text-decoration:none; font-weight:500; } .ways a:hover,.ways a:focus-visible{ background:var(--ink); color:#fff; } .contact{ background:var(--alu); color:var(--ink); }
 .contact .in{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,5vw,80px); align-items:start; }
 .contact .in.solo{ grid-template-columns:1fr; } .solo>div{ display:grid; grid-template-columns:1fr 2fr; gap:clamp(28px,5vw,80px); } .contact .solo dl{ margin-top:0; } .contact dl{ margin-top:32px; } .contact dl div{ padding:14px 0; border-top:1px solid var(--alu-d); display:grid; grid-template-columns:6.5em 1fr; } .contact dt{ color:var(--sub); } .contact dl a{ color:var(--blue); } .contact dd{ margin:0; font-weight:500; }
 form{ display:grid; grid-template-columns:1fr 1fr; gap:20px; background:#fff; padding:clamp(22px,2.6vw,44px); } form>*{ grid-column:1/-1; } form .h{ grid-column:auto; } form h3{ margin:0 0 4px; } label{ font-size:15px; font-weight:500; display:grid; gap:6px; }
 input,textarea{ width:100%; padding:12px 14px; border:1px solid #8b96a0; border-radius:0; background:#fff; color:var(--ink); font-size:16px; }
 input:focus,textarea:focus{ outline:2px solid var(--blue); outline-offset:-1px; border-color:var(--blue); } #formMsg:empty{ display:none; } #formMsg{ margin:0; } form button{ border:0; background:var(--blue); color:#fff; font-weight:700; padding:16px; cursor:pointer; } form button:disabled{ opacity:.55; cursor:not-allowed; }
 #formMsg{ font-weight:500; }
-footer .in{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; } .tell[hidden]{ display:none; } .tellgo{ display:inline-block; margin-top:22px; background:var(--blue); color:#fff; padding:13px 22px; font-weight:700; text-decoration:none; } .tellgo:hover,.tellgo:focus-visible{ background:var(--ink); } .links{ display:flex; flex-wrap:wrap; gap:10px; } .links a{ border:1px solid #7c8894; color:#fff; padding:11px 18px; text-decoration:none; } .links a:hover,.links a:focus-visible{ background:#fff; color:var(--ink); } footer{ background:var(--ink); border-top:1px solid #465058; color:#cdd5dc; font-size:15px; padding-block:32px; }
+footer .in{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; } .tell[hidden]{ display:none; } .tellgo{ display:inline-block; margin-top:22px; background:var(--blue); color:#fff; padding:13px 22px; font-weight:700; text-decoration:none; } .tellgo:hover,.tellgo:focus-visible{ background:var(--ink); } .foot{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; } .pv{ color:#fff; font-weight:700; text-underline-offset:4px; } form .note{ margin:0; } form .note a{ color:var(--blue); } .links{ display:flex; flex-wrap:wrap; gap:10px; } .links a{ border:1px solid #7c8894; color:#fff; padding:11px 18px; text-decoration:none; } .links a:hover,.links a:focus-visible{ background:#fff; color:var(--ink); } footer{ background:var(--ink); border-top:1px solid #465058; color:#cdd5dc; font-size:15px; padding-block:32px; }
 
 dialog{ border:0; padding:0; margin:auto; max-width:94vw; max-height:94vh; background:#fff; } dialog::backdrop{ background:rgba(10,18,28,.85); }
 dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog button{ width:100%; height:56px; border:0; background:#fff; font-weight:700; cursor:pointer; }
 
-@media(min-width:1161px){ .norm{ display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(28px,3vw,56px); } }
+@media(min-width:1221px){ .norm{ display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(28px,3vw,56px); } }
 @media(min-width:1700px){ .mct th,.mct td{ padding-block:14px; } .trio .ph{ aspect-ratio:2/1; } .clips video{ aspect-ratio:2/1; } body{ font-size:19px; } #menu a{ font-size:18px; } #menu{ gap:30px; } nav{ height:80px; } h3{ font-size:24px; } table,.charter li,.svc p,.flow p,.gear p,.prod p,.cert p,.know p,.parts span{ font-size:18px; } th{ font-size:17px; } .spec dt,.note{ font-size:17px; } .spec dd{ font-size:34px; } .flow h3,.gear h3,.arm li b{ font-size:22px; } .norm summary,.charter li{ font-size:20px; } .parts b{ font-size:24px; } h2{ font-size:46px; } h2.mid{ font-size:30px; } .hero h1{ font-size:84px; } .hero p{ font-size:22px; } .arm li div{ min-height:140px; } }
-@media(max-width:1160px){
+@media(max-width:1220px){
   .know{ grid-template-columns:1fr 1fr; }
   #burger{ display:block; }
   #menu{ display:none; position:absolute; inset:72px 0 auto; background:var(--night); flex-direction:column; gap:0; padding:8px 24px 24px; border-bottom:1px solid #26303b; max-height:calc(100svh - 72px); overflow:auto; }
@@ -196,7 +196,7 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   .clips{ grid-template-columns:1fr; } .cut text{ font-size:24px; } .desk{ padding:22px 18px; }
   .spec dl{ grid-template-columns:1fr 1fr; padding-block:10px; } .spec dl div{ padding-block:12px; } .sites{ grid-template-columns:1fr; } .sites .ph{ height:52vw; }
   .flow{ grid-template-columns:1fr; gap:0; } .flow li{ border-top:0; border-left:3px solid var(--ink); padding:0 0 26px 24px; margin-left:7px; } .flow li::before{ left:-9px; top:6px; } .flow li:last-child{ border-color:transparent; }
-  .about,.values,.svc,.contact .in,.solo>div{ grid-template-columns:1fr; } form .h{ grid-column:1/-1; } .wide{ aspect-ratio:16/10; }
+  .about,.values,.svc,.maps,.contact .in,.solo>div{ grid-template-columns:1fr; } form .h{ grid-column:1/-1; } .wide{ aspect-ratio:16/10; }
   .cert{ grid-template-columns:1fr; } .cert>div{ display:grid; grid-template-columns:104px 1fr; column-gap:18px; align-content:start; } .cert .ph{ grid-row:1/3; } .cert h3{ margin-top:4px; }
   .ceo{ width:100%; } .hq{ grid-template-columns:1fr; padding-top:24px; gap:24px; } .hq::before{ height:24px; } .arm{ padding:0; } .arm::before,.arm::after,.arm ul::before,.arm li::after{ display:none; }
   .arm h3{ width:100%; } .arm ul{ display:block; padding:0 0 0 18px; } .arm li{ padding:10px 0 0 20px; border-left:2px solid var(--ln); } .arm li:last-child{ border-color:transparent; } .arm li::before{ top:0; left:-2px; width:20px; height:38px; border-bottom:2px solid var(--ln); }
@@ -212,7 +212,7 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
   <a class="logo" href="#top">NTL<small>New Technology Leader</small></a>
   <button id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   <ul id="menu">
-    <li><a href="#about">회사소개</a></li><li><a href="#policy">경영방침</a></li><li><a href="#ethics">윤리경영</a></li><li><a href="#products">제품</a></li><li><a href="#services">가공 기술</a></li><li><a href="#equipment">장비</a></li><li><a href="#inspection">검사</a></li><li><a href="#organization">조직</a></li><li><a href="#certifications">인증</a></li><li><a class="ask" href="#contact">문의하기</a></li>
+    <li><a href="#about">회사소개</a></li><li><a href="#policy">경영방침</a></li><li><a href="#ethics">윤리경영</a></li><li><a href="#products">제품</a></li><li><a href="#services">가공 기술</a></li><li><a href="#equipment">장비</a></li><li><a href="#inspection">검사</a></li><li><a href="#organization">조직</a></li><li><a href="#certifications">인증</a></li><li><a href="#location">오시는 길</a></li><li><a class="ask" href="#contact">문의하기</a></li>
   </ul>
 </nav></header>
 
@@ -311,10 +311,16 @@ dialog img{ width:auto; max-width:94vw; max-height:calc(94vh - 56px); } dialog b
 
 <section id="contact" class="contact"><div class="in"><div><h2>제작 문의</h2>
   <dl><div><dt>회사명</dt><dd>주식회사 엔티엘 (NTL)</dd></div><div><dt>대표이사</dt><dd>박용운</dd></div><div><dt>공장 위치</dt><dd>경기도 화성시 정남면 신백길92번길&nbsp;19<br>경기도 화성시 양감면 대양리 768</dd></div><div><dt>업무 시간</dt><dd>평일 09:00 - 18:00</dd></div><div><dt>전화</dt><dd><a href="tel:031-354-1058">031-354-1058</a></dd></div><div id="mailRow" hidden><dt>이메일</dt><dd><a id="mailTo"></a></dd></div></dl></div>
-  <form id="form"><h3>문의 내용을 적어 주세요</h3><label>회사명<input id="f-co" required autocomplete="organization"></label><label class="h">이메일<input id="f-em" type="email" required autocomplete="email"></label><label class="h">전화번호<input id="f-tel" type="tel" required autocomplete="tel"></label><label>제목<input id="f-sub" required></label><label>문의 내용<textarea id="f-msg" rows="5" required></textarea></label><button id="send">메일로 문의하기</button><p id="formMsg" role="status"></p></form>
+  <form id="form"><h3>문의 내용을 적어 주세요</h3><label>회사명<input id="f-co" required autocomplete="organization"></label><label class="h">이메일<input id="f-em" type="email" required autocomplete="email"></label><label class="h">전화번호<input id="f-tel" type="tel" required autocomplete="tel"></label><label>제목<input id="f-sub" required></label><label>문의 내용<textarea id="f-msg" rows="5" required></textarea></label><p class="note">입력한 정보는 문의 답변에만 쓰고 처리 완료 후 1년이 지나면 지웁니다. <a href="privacy.html">개인정보처리방침</a></p><button id="send">메일로 문의하기</button><p id="formMsg" role="status"></p></form>
+</div></section>
+
+<section id="location"><div class="in"><h2>찾아오시는 길</h2><p class="lead">방문 전에 <a href="tel:031-354-1058">031-354-1058</a>로 연락 주시면 안내해 드립니다.</p>
+  <div class="maps"><article><iframe title="1공장 지도" src="https://maps.google.com/maps?q=37.1631033,126.9712909&amp;z=16&amp;hl=ko&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <h3>1공장</h3><p>경기도 화성시 정남면 신백길92번길 19<br><span>지번 신리 304-6, 우편번호 18519</span></p><div class="ways"><a href="https://map.kakao.com/link/to/%EC%97%94%ED%8B%B0%EC%97%98%201%EA%B3%B5%EC%9E%A5,37.1631033,126.9712909" target="_blank" rel="noopener">카카오맵 길찾기</a><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EC%A0%95%EB%82%A8%EB%A9%B4%20%EC%8B%A0%EB%B0%B1%EA%B8%B892%EB%B2%88%EA%B8%B8%2019" target="_blank" rel="noopener">네이버 지도</a></div></article><article><iframe title="2공장 지도" src="https://maps.google.com/maps?q=37.0908429,126.932855&amp;z=16&amp;hl=ko&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <h3>2공장</h3><p>경기도 화성시 양감면 대양리 768<br><span>도로명 제약단지로 237-35, 우편번호 18631</span></p><div class="ways"><a href="https://map.kakao.com/link/to/%EC%97%94%ED%8B%B0%EC%97%98%202%EA%B3%B5%EC%9E%A5,37.0908429,126.932855" target="_blank" rel="noopener">카카오맵 길찾기</a><a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%99%94%EC%84%B1%EC%8B%9C%20%EC%96%91%EA%B0%90%EB%A9%B4%20%EC%A0%9C%EC%95%BD%EB%8B%A8%EC%A7%80%EB%A1%9C%20237-35" target="_blank" rel="noopener">네이버 지도</a></div></article></div>
 </div></section>
 </main>
-<footer><div class="in"><div><p>주식회사 엔티엘 (New Technology Leader)</p><p>© NTL. All rights reserved.</p></div><div class="tell links" hidden><a href="report.html">고충·윤리 신고</a><a id="staff" href="report-admin.html">담당자 로그인</a></div></div></footer>
+<footer><div class="in"><div><p>주식회사 엔티엘 (New Technology Leader)</p><p>© NTL. All rights reserved.</p></div><div class="foot"><a class="pv" href="privacy.html">개인정보처리방침</a><div class="tell links" hidden><a href="report.html">고충·윤리 신고</a><a id="staff" href="report-admin.html">담당자 로그인</a></div></div></div></footer>
 
 <dialog id="zoom" aria-label="사진 크게 보기"><img alt=""><button>닫기</button></dialog>
 
